@@ -1,0 +1,528 @@
+# Where the sounds come from
+
+All of it may be used in games you sell. CC0 asks for nothing. **MIT asks you to keep the notice below with every copy**: put this file, or its MIT parts, on the credits page of the game or in its folder.
+
+| Set | Sounds here | Licence | Note |
+|---|---|---|---|
+| earshot by Leon Lin | 264 | MIT, made from CC0 recordings | the maker stores each recording as numbers and renders it again, so this is one step away from the first recording |
+| Button Sounds by Josh W. Comeau | 22 | MIT |  |
+| Sonic Pi sample set | 14 | CC0 1.0 |  |
+| VSCO 2 Community Edition / VCSL by Versilian Studios | 3 | CC0 1.0 |  |
+
+## MIT notices
+
+### earshot (npm @storytype/sounds-earshot)
+
+MIT License
+
+Copyright (c) 2026 Leon Lin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Button Sounds (npm button-sounds)
+
+MIT License
+
+Copyright (c) 2026-present Josh Comeau
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## The recordings and the people who made them
+
+CC0 1.0 each. Taken from the credit lists inside the packages.
+
+- anvil_strike, boom_wide, brake_drum_hit, cajon_bass, frame_drum_deep, stop_tape, thump_appear, thump_soft: VCSL by Versilian Studios https://github.com/sgossner/VCSL
+- apple_drop: ApplesDroppingThudinaForest.wav by kvgarlic https://freesound.org/people/kvgarlic/sounds/149418
+- arrow_hit: An arrow on a target by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/an-arrow-on-a-target-s0548.html
+- arrow_hit: Arrow strike.mp3 (by plantmonkey) by plantmonkey https://freesound.org/people/plantmonkey/sounds/410751
+- arrow_hit: Arrow Impact 4 (by Ali_6868) by Ali_6868 https://freesound.org/people/Ali_6868/sounds/384911
+- bag_drop, book_place, cloth_rustle, door_creak, drop_sack, impact_car, impact_slam, leather_grab, lock_latch, pot_clang: rpg-audio/dropLeather by Kenney (kenney.nl) https://kenney.nl/assets/rpg-audio
+- bag_drop, drop_sack, impact_slam: Bag Drop Soft Surface 2 by BenjaminNelan https://freesound.org/people/BenjaminNelan/sounds/584441
+- bag_drop, drop_sack, impact_slam: Canvas bag on floor by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/canvas-bag-on-floor-s0576.html
+- ball_bounce: Balloon against wall #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/balloon-against-wall-2-s1826.html
+- ball_kick: Ball Kicked by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/ball-kicked-s1044.html
+- balloon_burst: Balloon: burst by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/balloon-burst-s0551.html
+- bear_growl: Bear Angry Growl by celldroid https://freesound.org/people/celldroid/sounds/763026/
+- bee_buzz: Insects - Bee; Honeybee, Buzz, Close Perspective by TheKingOfGeeks360 https://freesound.org/people/TheKingOfGeeks360/sounds/846433/
+- bee_buzz: Bee Buzz by AKkingStudio https://freesound.org/people/AKkingStudio/sounds/582683/
+- bicycle_bell_ring: Bicycle Bell #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/bicycle-bell-3-s0974.html
+- bicycle_bell_ring: Bell Bike #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/bell-bike-5-s1102.html
+- bicycle_freewheel: Bicycle Rear Wheel by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/bicycle-rear-wheel-s0140.html
+- bin_lid: Plastic cover #6 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/plastic-cover-6-s2900.html
+- bin_lid: Plastic cover #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/plastic-cover-3-s2897.html
+- bin_lid: Plastic cover #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/plastic-cover-4-s2898.html
+- blender_run: Blender.mp3 by JoaoSamplers https://freesound.org/people/JoaoSamplers/sounds/231596/
+- blow_puff: Blow hard #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/blow-hard-1-s1602.html
+- book_open: Soft Cover Book Open 4.wav by yossirafa100 https://freesound.org/people/yossirafa100/sounds/638379
+- book_shut, thump_book: Book Close (by xavierrrangel) by xavierrrangel https://freesound.org/people/xavierrrangel/sounds/617410
+- book_shut, thump_book: Slamming book closed rapidly, loud.wav (by mht23SD) by mht23SD https://freesound.org/people/mht23SD/sounds/707336
+- book_shut, thump_book: Closing a Book by Kodack https://freesound.org/people/Kodack/sounds/256472
+- book_shut, thump_book: book_snap_shut.wav by j1987 https://freesound.org/people/j1987/sounds/573198/
+- book_shut, thump_book: Book slamming shut 1 by zmobie https://freesound.org/people/zmobie/sounds/319809/
+- boom_door, hit_drop, slam_door, whoosh_deep, whoosh_heavy, whoosh_soft: Deep Whoosh #6 by Kinoton https://freesound.org/people/Kinoton/sounds/558826
+- boom_door, hit_drop, rise_air, rise_reverse, slam_door, whoosh_deep, whoosh_long, whoosh_low, whoosh_soft: whoosh_med_low.wav (by DJT4NN3R) by DJT4NN3R https://freesound.org/people/DJT4NN3R/sounds/449995
+- boom_door, hit_drop, rise_air, rise_reverse, slam_door, whoosh_deep, whoosh_long, whoosh_low, whoosh_soft: Deep Whoosh #1 (by Kinoton) by Kinoton https://freesound.org/people/Kinoton/sounds/351256
+- boom_door, hit_drop, rise_air, rise_reverse, slam_door, whoosh_deep, whoosh_long, whoosh_low, whoosh_soft: Whoosh Bamboo 1 (by Sadiquecat) by Sadiquecat https://freesound.org/people/Sadiquecat/sounds/706676
+- boom_door, hit_drop, rise_air, rise_reverse, slam_door, whoosh_deep, whoosh_long, whoosh_low, whoosh_soft: whoosh+boom.wav (by Capashen) by Capashen https://freesound.org/people/Capashen/sounds/118934
+- boom_door, explosion_near, hit_drop, slam_door: Small Explosion (by lorenzgillner) by lorenzgillner https://freesound.org/people/lorenzgillner/sounds/271979
+- boom_heavy: [Boom SFX] air effect 1 (by waveplaySFX) by waveplaySFX https://freesound.org/people/waveplaySFX/sounds/264211
+- boom_heavy: BOOM IMPACT 2 (by XHALE303) by XHALE303 https://freesound.org/people/XHALE303/sounds/535592
+- boom_heavy: Boom 1 (by greenvwbeetle) by greenvwbeetle https://freesound.org/people/greenvwbeetle/sounds/343451
+- boom_wide, stop_tape, whoosh_deep: bdrum_f_1.wav by vsco https://github.com/sgossner/VSCO-2-CE
+- bottle_clink: Bottle of beer, shocks #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/bottle-of-beer-shocks-3-s1937.html
+- bottle_clink: Bottle of beer, shocks #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/bottle-of-beer-shocks-2-s1936.html
+- bottle_clink: Bottle of beer, shocks #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/bottle-of-beer-shocks-1-s1935.html
+- bow_shot: Archery by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/archery-s0549.html
+- breath_pant: Breathless Man by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/breathless-man-s1103.html
+- breath_pant: Breathless Woman by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/breathless-woman-s1345.html
+- burp_person: Burp #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/burp-3-s1709.html
+- burp_person: Burps by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/burps-s0242.html
+- buzzer_deny, glitch_short: DenyMachine.wav by deoking https://freesound.org/people/deoking/sounds/411695
+- camera_shutter: Camera shutter analogue film SLR 1/4 01 (by cabled_mess) by cabled_mess https://freesound.org/people/cabled_mess/sounds/338220
+- camera_shutter: Camera by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/camera-s0011.html
+- camera_shutter: Camera Shutter by roachpowder https://freesound.org/people/roachpowder/sounds/170229
+- camera_shutter: Camera Shutter Click (by Kodack) by Kodack https://freesound.org/people/Kodack/sounds/271010
+- camera_shutter: Analog Camera Shutter (by Kinoton) by Kinoton https://freesound.org/people/Kinoton/sounds/515652
+- can_drop: Tin can #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/tin-can-4-s0249.html
+- can_open: Can of soda (opening) by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/can-of-soda-opening-s0116.html
+- cap_gun_shot: Firecracker gun #6 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/firecracker-gun-6-s2002.html
+- cap_gun_shot: Firecracker gun #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/firecracker-gun-1-s1997.html
+- cap_gun_shot: Firecracker gun #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/firecracker-gun-4-s2000.html
+- cash_register_open: Cash Register Purchase by Zott820 https://freesound.org/people/Zott820/sounds/209578/
+- cash_register_open: old cash register open and close with a bing by clubmydia+ https://freesound.org/people/clubmydia+/sounds/584168/
+- cat_hiss: Cat Hissing by aunrea https://freesound.org/people/aunrea/sounds/485952/
+- cat_hiss: cat hiss.wav by patchytherat https://freesound.org/people/patchytherat/sounds/532225/
+- cat_meow: Meow Cat #10 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/meow-cat-10-s1898.html
+- cat_meow: Meow cat #7 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/meow-cat-7-s1895.html
+- cat_meow: Meow cat #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/meow-cat-5-s1893.html
+- cat_meow: Meow cat #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/meow-cat-3-s1891.html
+- cat_meow: Meow cat #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/meow-cat-1-s1889.html
+- cat_purr: Cat Purr by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cat-purr-s0436.html
+- chain_rattle: Medium chain #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/medium-chain-2-s0361.html
+- chain_rattle: Medium Chain #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/medium-chain-1-s0360.html
+- chain_rattle: Small chain #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/small-chain-3-s0357.html
+- chicken_cluck: Annoyed Hen by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/annoyed-hen-s0453.html
+- chicken_cluck: Hen scared by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/hen-scared-s1040.html
+- chirp_robin: Robin #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/robin-5-s1671.html
+- chirp_robin: Robin #7 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/robin-7-s1673.html
+- chirp_robin: Robin #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/robin-1-s1667.html
+- city_distant: London Street by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/london-street-s0641.html
+- clap_hands: Solo Clap by OwlStorm https://freesound.org/people/OwlStorm/sounds/151219/
+- clapperboard_clap: Clapperboard by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/clapperboard-s1011.html
+- click_mouse, glitch_short, thump_appear, tick_soft: left mouse click by Gee-Jay https://freesound.org/people/Gee-Jay/sounds/172503
+- click_mouse, glitch_short, thump_appear, tick_soft: Raspberry Mouse, Single Click by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/raspberry-mouse-single-click-s1735.html
+- clip_snap: Other - binder clip clicking.wav by jodybruchon https://freesound.org/people/jodybruchon/sounds/433877/
+- clock_mechanical: Clock by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/clock-s0007.html
+- cloth_flag, whoosh_cloth: Flag #6 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/flag-6-s1792.html
+- cloth_flag, whoosh_cloth: Flag #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/flag-4-s1790.html
+- cloth_flag, whoosh_cloth: Flag #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/flag-2-s1788.html
+- cloth_tear: Cloth by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cloth-s0013.html
+- coin_cup: Coin in cup #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/coin-in-cup-3-s0341.html
+- coin_cup: Coin in cup #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/coin-in-cup-1-s0339.html
+- coins_floor: Coins #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/coins-1-s0193.html
+- complete_chop, door_knock: Door by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/door-s0015.html
+- complete_chop, door_knock: Door Knock by Timmeh515 https://freesound.org/people/Timmeh515/sounds/413270/
+- complete_chop, knife_chop: Cutting board, zucchini #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cutting-board-zucchini-1-s2068.html
+- cork_bottle: Champagne Cork by KenRT https://freesound.org/people/KenRT/sounds/392624
+- cork_bottle: Cork pop 2 by Andre_Desartistes https://freesound.org/people/Andre_Desartistes/sounds/335358
+- cork_bottle: Wine Stopper #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/wine-stopper-3-s1719.html
+- cough_person: Man cough #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/man-cough-5-s2183.html
+- cough_person: Woman cough by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/woman-cough-s0654.html
+- cough_person: Man cough #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/man-cough-s0488.html
+- cow_moo: Cow moos #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cow-moos-5-s2385.html
+- cow_moo: Cow moos #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cow-moos-4-s2384.html
+- cow_moo: Cow moos #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cow-moos-2-s2382.html
+- crate, drawer_wood: Wooden drawer #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/wooden-drawer-2-s1268.html
+- crate, drawer_wood: Wooden drawer #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/wooden-drawer-1-s1267.html
+- crate, drawer_wood: Wooden drawer, closing by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/wooden-drawer-closing-s1500.html
+- crisp_packet_rustle: Pack of chips, manipulation #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/pack-of-chips-manipulation-1-s1433.html
+- crow_caw: Carrion Crow #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/carrion-crow-2-s3462.html
+- crow_caw: Crow #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/crow-2-s2765.html
+- crow_caw: Crow #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/crow-1-s2764.html
+- crutch_tap: Crutch, On #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/crutch-on-3-s2230.html
+- crutch_tap: Crutch, On #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/crutch-on-4-s2231.html
+- cupboard_shut: Closet door by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/closet-door-s0787.html
+- cutlery_plate: Cutlery, on table by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cutlery-on-table-s1192.html
+- cutlery_plate: Teaspoon, placed on a plate by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/teaspoon-placed-on-a-plate-s1194.html
+- dial_click: Clock Ticking by BenjaminNelan https://freesound.org/people/BenjaminNelan/sounds/321084
+- dice_throw: Two dice on wooden table by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/two-dice-on-wooden-table-s0581.html
+- dog_bark: Barking Dog #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/barking-dog-2-s2954.html
+- dog_bark: Old dog barking #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/old-dog-barking-2-s2353.html
+- dog_bark: Single Dog Bark by kwahmah_02 https://freesound.org/people/kwahmah_02/sounds/277058/
+- dog_small: LBS_FX DOG Small Alert Bark001.wav by LittleBigSounds https://freesound.org/people/LittleBigSounds/sounds/163459/
+- dog_small: Barking of a Spitz by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/barking-of-a-spitz-s0682.html
+- dog_small: Small dog bark by giddster https://freesound.org/people/giddster/sounds/484297/
+- donkey_bray: Donkey, braying #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/donkey-braying-1-s1549.html
+- donkey_bray: Donkey, braying #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/donkey-braying-2-s1550.html
+- door_creak: Creaking Door #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/creaking-door-2-s3205.html
+- door_creak: Creaking Door #8 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/creaking-door-8-s3211.html
+- door_shut, drop_sack, impact_car, impact_slam, thump_door: Apartment door, closing #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/apartment-door-closing-3-s2423.html
+- door_shut, drop_sack, impact_car, impact_slam, thump_door: Apartment door, closing #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/apartment-door-closing-4-s2424.html
+- door_slam, impact_slam, rise_hit: Freezer closure by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/freezer-closure-s0446.html
+- door_slam, rise_hit: Door closures by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/door-closures-s0545.html
+- doorbell_ring: Doorbell #6 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/doorbell-6-s2365.html
+- doorbell_ring: Doorbell #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/doorbell-2-s0160.html
+- doorbell_ring: Doorbell #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/doorbell-3-s0161.html
+- doorbell_ring: Doorbell #8 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/doorbell-8-s2880.html
+- doorbell_ring: Mechanical Entrance Doorbell #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/mechanical-entrance-doorbell-3-s3046.html
+- drain_gurgle: Draining a bathtub by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/draining-a-bathtub-s0439.html
+- drain_gurgle: Gurgling sink #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/gurgling-sink-1-s1026.html
+- drill_electric: Drill by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/drill-s0184.html
+- drill_electric: Drill by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/drill-s0791.html
+- drink_pour: Glass of Soda by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/glass-of-soda-s0117.html
+- drink_pour: Hot Water in Mug #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/hot-water-in-mug-2-s3312.html
+- drink_pour: Cold water in mug #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cold-water-in-mug-s1156.html
+- drum_cowbell:  http://freesound.org/people/Neotone/sounds/75338/
+- drum_splash_soft:  http://www.freesound.org/people/menegass/sounds/100061/
+- drum_tom_lo_soft:  http://www.freesound.org/people/menegass/sounds/100065/
+- duck_quack: Sound of a Duck by florianreichelt https://freesound.org/people/florianreichelt/sounds/448208/
+- dumbbell_grab: Dumbbell, carried #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/dumbbell-carried-1-s3292.html
+- dumbbell_place: Dumbbell, placed #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/dumbbell-placed-3-s3295.html
+- dumbbell_place: Dumbbell, placed #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/dumbbell-placed-3-s3297.html
+- egg_crack: egg crack1.wav by Reitanna https://freesound.org/people/Reitanna/sounds/244723/
+- egg_crack: egg crack20.wav by Reitanna https://freesound.org/people/Reitanna/sounds/244743/
+- elephant_trumpet: Elephant scream.wav by Jasher70 https://freesound.org/people/Jasher70/sounds/139052/
+- elephant_trumpet: Elephant Trumpets Growls.flac by D.jones https://freesound.org/people/D.jones/sounds/527845/
+- elevator_ding: Elevator Ding.wav by XfiXy8 https://freesound.org/people/XfiXy8/sounds/467299/
+- elevator_ding: Elevator Ding by Qvantor https://freesound.org/people/Qvantor/sounds/879807/
+- envelope_tear: Tearing an envelope.wav by 16HPanskaTyllova_Terezie https://freesound.org/people/16HPanskaTyllova_Terezie/sounds/497337/
+- explosion_far: Distant Explosion (by BBQGiraffe) by BBQGiraffe https://freesound.org/people/BBQGiraffe/sounds/523224
+- explosion_far: Explosion far Away #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/explosion-far-away-s1023.html
+- explosion_far: Huge Explosion - Thunder - Exploding by dmstudio https://freesound.org/people/dmstudio/sounds/320782
+- explosion_far: OverheadExplosion.wav by noirenex https://freesound.org/people/noirenex/sounds/159402
+- factory_workshop: Industry Workshop by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/industry-workshop-s0503.html
+- fingers_drumming, like_pop, tap_fingertip: Impatient finger tapping #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/impatient-finger-tapping-1-s1427.html
+- fire_camp: Big Branching Fire #1 by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/big-branching-fire-1-s0987.html
+- fire_whoosh, whoosh_soft: Fire.ogg (by egomassive) by egomassive https://freesound.org/people/egomassive/sounds/536783
+- fire_whoosh: ESE - WHOOSH - CALM - Fire Flame.wav (by EpicSoundEffects) by EpicSoundEffects https://freesound.org/people/EpicSoundEffects/sounds/475879
+- fire_whoosh: red whoosh gladiator 04.wav (by martian) by martian https://freesound.org/people/martian/sounds/178886
+- flick_paper, next_page, page_turn, slide_paper: Pages that Turn #9 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/pages-that-turn-9-s2216.html
+- flick_paper, next_page, page_turn, slide_paper: Pages that Turn #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/pages-that-turn-5-s2212.html
+- flick_paper, next_page, page_turn, slide_paper: Pages that turn #6 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/pages-that-turn-6-s2213.html
+- flick_thin, send_swoosh, whoosh_fast, whoosh_stick: SWOSH-01 44.1kHz.flac by qubodup https://freesound.org/people/qubodup/sounds/59988
+- flick_thin, send_swoosh, whoosh_fast, whoosh_stick: Whoosh #10 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-10-s1798.html
+- flick_thin, send_swoosh, swish_fast, whoosh_fast, whoosh_stick: Fast whoosh, bamboo swoosh through air, version 2 by zapsplat.com https://freesound.org/people/zapsplat.com/sounds/719637
+- flick_thin, send_swoosh, whoosh_fast, whoosh_stick: Whoosh #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-5-s1797.html
+- flick_thin, send_swoosh, swish_fast, whoosh_fast, whoosh_stick: swosh-08.flac - 'stick cutting air' by qubodup https://freesound.org/people/qubodup/sounds/59995
+- flick_thin, suck_in, swoosh_in, whoosh_airy: whip03.wav (by snowflakes) by snowflakes https://freesound.org/people/snowflakes/sounds/72191
+- floor_creak: Squeaking parquet #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/squeaking-parquet-1-s3051.html
+- floor_creak: Squeaking parquet #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/squeaking-parquet-2-s3052.html
+- floor_creak: Squeaking parquet #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/squeaking-parquet-3-s3053.html
+- fly_buzz: Fly and Glass by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/fly-and-glass-s0759.html
+- fridge_hum: Fridge by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/fridge-s1157.html
+- frog_croak: One frog by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/one-frog-s0819.html
+- garage_door_open: Automatic Garage Roller Door Opening.wav by freesoundjon01 https://freesound.org/people/freesoundjon01/sounds/202666/
+- gasp_breath: Male Gasp 1.wav by jawbutch https://freesound.org/people/jawbutch/sounds/344407/
+- gasp_breath: Male Gasp 4.wav by jawbutch https://freesound.org/people/jawbutch/sounds/344415/
+- gasp_breath: Gasp 4.wav by jayfrosting https://freesound.org/people/jayfrosting/sounds/333396/
+- gate_metal: Metal barrier: Closure #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html
+- gate_metal: Metal barrier: Opening #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/grinding-metal-barrier-opening-3-s2357.html
+- gavel_strike: Gavel, 3 Blows by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/gavel-3-blows-s1590.html
+- geese_honk: Goose Honks - Multiple by el_boss https://freesound.org/people/el_boss/sounds/740196/
+- glass_cheers: Cheers, Champagne Flute #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cheers-champagne-flute-1-s1335.html
+- glass_cheers: Cheers, red wine glass #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cheers-red-wine-glass-2-s1329.html
+- glass_cheers: Cheers, red wine glass #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cheers-red-wine-glass-3-s1330.html
+- glass_cheers: Clink of glass, Toast #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/clink-of-glass-toast-1-s2886.html
+- glass_cheers: Clink of glass, Toast #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/clink-of-glass-toast-3-s2888.html
+- glass_knock: Knock on a Glass Door #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/knock-on-a-glass-door-1-s0319.html
+- glass_knock: Knock on a Glass Door #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/knock-on-the-glass-door-2-s0320.html
+- glitch_short, switch_electronic: Electronic switch by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/electronic-switch-s0025.html
+- goat_bleat: Dwarf goat bleating by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/dwarf-goat-bleating-s0880.html
+- goat_bleat: Bleating Goat #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/bleating-goat-1-s0279.html
+- golf_swing: Golf swing, with a wooden club by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/golf-swing-with-a-wooden-club-s0455.html
+- golf_swing: Golf Swing Swoosh.wav by aidansamuel https://freesound.org/people/aidansamuel/sounds/540142
+- hammer_drop: Hammer fall on concrete by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/hammer-fall-on-concrete-s1108.html
+- hammer_nail: Nail and Hammer #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/nail-and-hammer-1-s0005.html
+- hard_drive_spin: Hard-drive spin-up/spin-down by SamsterBirdies https://freesound.org/people/SamsterBirdies/sounds/567609/
+- hard_drive_spin: Old Hard Drive Spin Up and Spin Down by Exacom https://freesound.org/people/Exacom/sounds/554672/
+- heart_beat: Heart Beat by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/heart-beat-s0218.html
+- heavy_drop_floor: Wooden chair falling on carpet by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html
+- heavy_drop_floor: Plant a wooden picket by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/plant-a-wooden-picket-s1389.html
+- heavy_drop_floor: Fall 2 sheet steel bars #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/fall-2-sheet-steel-bars-1-s1776.html
+- heavy_drop_floor: Fall 2 sheet steel bars #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/fall-2-sheet-steel-bars-3-s1778.html
+- helicopter_rotor: Helicopter #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/helicopter-2-s0264.html
+- hiccup_person: Yop" hiccup by stepperboy https://freesound.org/people/stepperboy/sounds/472803/
+- horse_neigh: Neighing of a Horse #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/neighing-of-a-horse-1-s0284.html
+- horse_neigh: Horse Neighing #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/horse-neighing-3-s0863.html
+- horse_trot: Horse Trotting by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/horse-trotting-s0610.html
+- hose_spray: Garden Hose Spraying Hitting Pavement by deleted_user_7146007 https://freesound.org/people/deleted_user_7146007/sounds/383714/
+- ice_cubes: Ice cubes in a glass #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/ice-cubes-in-a-glass-2-s2124.html
+- ice_cubes: Ice cubes in a glass #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/ice-cubes-in-a-glass-4-s2126.html
+- ice_cubes: Ice cubes in a glass #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/ice-cubes-in-a-glass-1-s2123.html
+- impact_car: Car door #1 by Joseph Sardin https://bigsoundbank.com/car-door-1-s0971.html
+- impact_car: Car door #3 by Joseph Sardin https://bigsoundbank.com/car-door-3-s1524.html
+- impact_car: Car Door #4 by Joseph Sardin https://bigsoundbank.com/car-door-4-s1526.html
+- jungle_night: Jungle nighttime by SarahAGGross https://freesound.org/people/SarahAGGross/sounds/737477/
+- kettle_whistle: kettle.whistle.wav by crharvey12 https://freesound.org/people/crharvey12/sounds/322953/
+- key_table: Key placed on wooden table by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/key-placed-on-wooden-table-s0087.html
+- keys_bunch: Keys and lock #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/keys-and-lock-1-s2414.html
+- keys_bunch: Keys and lock #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/keys-and-lock-2-s2415.html
+- keys_bunch: Keys jingling by Lightnessko https://freesound.org/people/Lightnessko/sounds/390324/
+- keys_bunch: Keys Jingling 2_1 by Joao_Janz https://freesound.org/people/Joao_Janz/sounds/485117/
+- kiss_lips: Kisses #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/kisses-s0178.html
+- kiss_lips: Kiss #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/kiss-3-s2201.html
+- knock_hollow: Wood Knock by Mrguff https://freesound.org/people/Mrguff/sounds/369710
+- knock_table: Knock on Wood.wav by thatkellytrna https://freesound.org/people/thatkellytrna/sounds/425780/
+- land_concrete: Jumping on Concrete #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/jumping-on-concrete-2-s1836.html
+- land_concrete: Jumping on concrete #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/jumping-on-concrete-1-s1835.html
+- land_dirt: Jumping on dirt road #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/jumping-on-dirt-road-1-s1837.html
+- land_grass: Jumping on Grass #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/jumping-on-grass-1-s1839.html
+- land_grass: Jumping on grass #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/jumping-on-grass-2-s1840.html
+- land_wood: Jumping on wooden pontoon #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/jumping-on-wooden-pontoon-1-s1841.html
+- land_wood: Jumping on wooden pontoon #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/jumping-on-wooden-pontoon-2-s1842.html
+- laugh_person: Laugh 01.wav by ANARKYA https://freesound.org/people/ANARKYA/sounds/388252/
+- laugh_person: Laughter of Children by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/laughter-of-children-s1660.html
+- like_pop, pop_mouth: Plop Sound made with my mouth by BlueSiren https://freesound.org/people/BlueSiren/sounds/414384
+- like_pop, pop_mouth: A soft mouth pop by OZØNA https://freesound.org/people/OZ%C3%98NA/sounds/721073
+- like_pop, pop_mouth: Tongue pop by OZØNA https://freesound.org/people/OZ%C3%98NA/sounds/721074
+- lion_roar: LION ROAR by Podcapocalipsis https://freesound.org/people/Podcapocalipsis/sounds/559600/
+- lion_roar: Big Lion Roar by _justMonke_ https://freesound.org/people/_justMonke_/sounds/611721/
+- lock_key: Interior door lock by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/interior-door-lock-s0037.html
+- mehackit_robot4:  https://freesound.org/people/hullum/sounds/415560/
+- metal_drop: Falling sheet steel bar #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html
+- microwave_close: Microwave oven, closing by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/microwave-oven-closing-s2379.html
+- microwave_open: Microwave oven, opening by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/microwave-oven-opening-s2377.html
+- misc_burp:  http://freesound.org/people/anas76/sounds/222022/
+- misc_crow:  http://freesound.org/people/davidworksonline/sounds/54973/
+- monkey_screech: chimpanzee.wav by Radio_fragola_gorizia https://freesound.org/people/Radio_fragola_gorizia/sounds/400085/
+- monkey_screech: chimpanzee2.wav by Radio_fragola_gorizia https://freesound.org/people/Radio_fragola_gorizia/sounds/400084/
+- mosquito_buzz: MOSQUITO_01.wav by hectorsoto19 https://freesound.org/people/hectorsoto19/sounds/462440/
+- mouse_squeak: Mouse screams by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/mouse-screams-s0459.html
+- nail_drop: Nail falling on tiled floor by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/clou-qui-tombe-sur-carrelage-s0461.html
+- night_crickets: Campaign at Night #4 by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/campaign-at-night-4-s1880.html
+- owl_hoot: Tawny Owl #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/tawny-owl-1-s1763.html
+- paper_ball: Ball paper #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/ball-paper-1-s1220.html
+- paper_rip: Torn paper #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/torn-paper-2-s3239.html
+- paper_rip: Torn paper #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/torn-paper-4-s3241.html
+- paper_rip: Torn paper #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/torn-paper-3-s3240.html
+- parrot_squawk: Macaw Parrot screaming in a park by felix.blume https://freesound.org/people/felix.blume/sounds/504988/
+- party_popper_pop: partypopper.flac by Streety https://freesound.org/people/Streety/sounds/26349/
+- pen_ballpoint: Pen click by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/pen-click-s0613.html
+- pen_ballpoint: Clicks pen by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/clicks-pen-s0810.html
+- perc_bell:  http://freesound.org/people/AlaskaRobotics/sounds/221515/
+- perc_snap:  http://www.freesound.org/people/SoundCollectah/sounds/109400/
+- perc_till:  http://freesound.org/people/Zott820/sounds/209578/
+- pig_oink: Pig Grunt by qubodup https://freesound.org/people/qubodup/sounds/442907/
+- pig_oink: Pig Sound by qubodup https://freesound.org/people/qubodup/sounds/442905/
+- pot_boil: Big broth in a pot by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/big-broth-in-a-pot-s0491.html
+- pot_boil: Boiling water by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/boiling-water-s0149.html
+- pot_lid_set: Aluminum lid 20 cm by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/couvercle-en-aluminium-20cm-sample-s0379.html
+- punch_body: Punch #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/punches-s0444.html
+- punch_body: Punch #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/punch-5-s2460.html
+- punch_body: Punch #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/punch-4-s2459.html
+- punch_body: Punch #6 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/punch-6-s2461.html
+- punch_body: Fist Punch or kick by rcroller https://freesound.org/people/rcroller/sounds/424144/
+- punch_body: Face Punch, Body Impact, 4x by Kinoton https://freesound.org/people/Kinoton/sounds/503277/
+- puppy_whimper: Whoodle Puppy Whimper by i_o_i https://freesound.org/people/i_o_i/sounds/867939/
+- rain_street: Summer Rain on Terrace by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/summer-rain-on-terrace-s1019.html
+- ratchet_wrench: Small ratchet by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/small-ratchet-s0794.html
+- ratchet_wrench: Large ratchet by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/large-ratchet-s0795.html
+- record_scratch: record_scratch.wav by ludvique https://freesound.org/people/ludvique/sounds/71853/
+- record_scratch: Record Scratches.wav by filmsndfx https://freesound.org/people/filmsndfx/sounds/369673/
+- rise_air, rise_breath, rise_reverse, whoosh_long: Hiss of steam train #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html
+- rise_air, rise_breath, rise_reverse, whoosh_long: Hiss of Steam Train #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/hiss-of-steam-train-2-s0228.html
+- rise_breath: Blow on piece by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/blow-on-piece-s0748.html
+- rise_breath: Blow on hand by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/blow-on-hand-s0747.html
+- rise_breath: Long spray by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/long-spray-s0043.html
+- room_tone_quiet: Apartment Closed Window by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/apartment-closed-window-s2387.html
+- rooster_crow: Rooster Song by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/song-of-rooster-s0283.html
+- rooster_crow: Cock Song #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/cock-song-1-s0440.html
+- saucepan_hit: Copper saucepan base 8cm by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/fond-casserole-en-cuivre-8cm-sample-s0384.html
+- saucepan_hit: Copper cooker bottom 10cm (Sample) by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/copper-cooker-bottom-10cm-sample-s0386.html
+- saucepan_hit: Copper saucepan bottom 7 cm (Sample) by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/copper-saucepan-bottom-7-cm-sample-s0385.html
+- saw_wood: Saw Wood by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/saw-wood-s0559.html
+- screwdriver_screw: Screwing into wood by Fwughox_Official https://freesound.org/people/Fwughox_Official/sounds/747175/
+- screwdriver_screw: Electric screwdriver #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/electric-screwdriver-1-s1572.html
+- sheep_bleat: Sheep #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/sheep-5-s2347.html
+- sheep_bleat: Sheep #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/sheep-1-s2343.html
+- ship_horn_blast: Foghorn *4 BLASTS* by SoundsExciting https://freesound.org/people/SoundsExciting/sounds/543897/
+- ship_horn_blast: Ship Horn - Fog Horn - Cruise Ship Grand Princess by coalcon https://freesound.org/people/coalcon/sounds/636075/
+- sigh_person: Sigh by the Mouth by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/sigh-by-the-mouth-s1405.html
+- snake_rattle: Reptiles - Snake; Timber Rattlesnake, Rattle, Close Perspective by TheKingOfGeeks360 https://freesound.org/people/TheKingOfGeeks360/sounds/855914/
+- sneeze_person: Woman sneezing by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/woman-sneezing-s3439.html
+- snore_person: Man Snoring by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/man-snoring-s0170.html
+- splash_plunge: Tiny Splash (by dslrguide) by dslrguide https://freesound.org/people/dslrguide/sounds/321490
+- splash_plunge: Splash-eau-goudron1.wav (by rombart) by rombart https://freesound.org/people/rombart/sounds/186748
+- spray_can_spray: Deodorant bomb by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/deodorant-bomb-s0162.html
+- spray_can_spray: Short spray by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/short-spray-s0044.html
+- sprinkler_tick: S21-26 Garden sprinkler.wav by craigsmith https://freesound.org/people/craigsmith/sounds/675573/
+- stapler_desk: Office stapler by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/stapler-s0009.html
+- steam_engine_chuff: Steam locomotive #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/steam-locomotive-1-s3016.html
+- steam_engine_chuff: Steam locomotive, stop by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/steam-locomotive-stop-s3015.html
+- step_concrete: Footsteps, Shoe on Concrete by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html
+- step_concrete: Step, Shoe on Stone Staircase by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html
+- step_floorboard: Man Footsteps on the Wooden Floor by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html
+- step_floorboard: feet (slipper on floor) by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/feet-slipper-on-floor-s0373.html
+- step_heels: Heels #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/heels-s0166.html
+- step_lawn: impact-sounds/footstep_grass_001 by Kenney (kenney.nl) https://kenney.nl/assets/impact-sounds
+- step_leaves: Feet in leaves #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/feet-in-leaves-2-s2889.html
+- step_mud: Steps in the Mud by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/steps-in-the-mud-s0495.html
+- step_pebbles: Footsteps on Gravels #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/footsteps-on-gravels-3-s3202.html
+- step_pebbles: Footsteps on gravels #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/steps-on-gravels-s0510.html
+- step_pebbles: Footsteps on gravels #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/footsteps-on-gravels-2-s1117.html
+- step_pebbles: Footsteps on Gravels #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/footsteps-on-gravels-4-s3216.html
+- step_powder: Footstep in the Snow #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/footstep-in-the-snow-2-s2890.html
+- step_puddle: Shoes in the Water by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/shoes-in-the-water-s0690.html
+- step_tile: R10-05-Footsteps on Hard Tile Floor.wav by craigsmith https://freesound.org/people/craigsmith/sounds/480592/
+- step_tile: Footsteps, Tile, Male Sneakers, Slow Pace.wav by SpliceSound https://freesound.org/people/SpliceSound/sounds/170506
+- step_twigs: Steps on the Twigs by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/steps-on-the-twigs-s1301.html
+- stop_zip, zipper_jacket: Zip #7 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/zip-7-s1862.html
+- stop_zip, zipper_jacket: Zip #8 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/zip-8-s1863.html
+- stopwatch_tick: Chronograph #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/stopwatch-2-s2138.html
+- straw_bubbles: Water bubbles by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/water-bubbles-s0150.html
+- straw_bubbles: Water Bubble #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/water-bubble-2-s0183.html
+- stream_brook: Small Stream by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/small-stream-s0823.html
+- suck_in, swoosh_in, whoosh_airy: Whoosh_Simple_ER_SFX_3.wav (by Alex_hears_things) by Alex_hears_things https://freesound.org/people/Alex_hears_things/sounds/521042
+- suck_in, swoosh_in, whoosh_airy: whip02.wav (by snowflakes) by snowflakes https://freesound.org/people/snowflakes/sounds/72190
+- suck_in, swoosh_in, whoosh_airy: Swing 1_5 (by Joao_Janz) by Joao_Janz https://freesound.org/people/Joao_Janz/sounds/485250
+- swing_creak: Swing, very loaded by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/swing-very-loaded-s1093.html
+- swipe_hand, swish_fast: Swipe Whoosh by qubodup https://freesound.org/people/qubodup/sounds/60007
+- swish_fast: Fast Swoosh.wav by swidmark https://freesound.org/people/swidmark/sounds/171321
+- switch_industrial: Industrial switch #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/industrial-switch-1-s3061.html
+- switch_industrial: Industrial switch #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/industrial-switch-2-s3062.html
+- switch_industrial: Industrial Switch #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/industrial-switch-3-s3063.html
+- switch_panel: Switch #5 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/switch-5-s0321.html
+- switch_small, tick_soft: ui-audio/switch6 by Kenney (kenney.nl) https://kenney.nl/assets/ui-audio
+- sword_draw: Sword by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/sword-s0129.html
+- sword_draw: Sword Drawing 1.wav (by paulfabb) by paulfabb https://freesound.org/people/paulfabb/sounds/577619
+- sword_draw: Drawing a sword (by Denys) by Denys https://freesound.org/people/Denys/sounds/394338
+- tabla_ghe2:  http://freesound.org/people/dio_333/sounds/130405/
+- tabla_na:  http://freesound.org/people/dio_333/sounds/130421/
+- tabla_te1:  http://freesound.org/people/dio_333/sounds/130429/
+- tabla_tun1:  http://freesound.org/people/dio_333/sounds/130416/
+- tap_fingertip: dedotoca mesa / fingers touching table .wav by Churrumaki https://freesound.org/people/Churrumaki/sounds/563818/
+- tape_roll: Adhesive tape #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/adhesive-tape-2-s0298.html
+- tape_roll: Adhesive tape #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/adhesive-tape-3-s0299.html
+- teeth_chatter: teeth chattering by aisselles https://freesound.org/people/aisselles/sounds/706219/
+- thump_appear, thump_soft: Big Rusty Drums by Karoryfer Samples https://github.com/sfzinstruments/karoryfer.big-rusty-drums
+- thunder_crack: Thunder Clap in May.wav (by captainbenwick) by captainbenwick https://freesound.org/people/captainbenwick/sounds/635121
+- thunder_crack: Thunder Clap (by DaniloSFX) by DaniloSFX https://freesound.org/people/DaniloSFX/sounds/672776
+- tick_key, type_light, type_mechanical: mechanical key medium.wav by bigmonmulgrew https://freesound.org/people/bigmonmulgrew/sounds/378084
+- tick_key, type_light, type_mechanical: Computer Keyboard - single key - type 1.wav by yottasounds https://freesound.org/people/yottasounds/sounds/380142
+- tick_switch: Switch desk lamp by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/switch-desk-lamp-s0036.html
+- toaster_pop: Toaster Pop.wav by MTJohnson https://freesound.org/people/MTJohnson/sounds/444430/
+- toaster_pop: Toaster popping up by Squidems https://freesound.org/people/Squidems/sounds/709969/
+- toggle_rocker_off, toggle_rocker_on: Switch on a power strip by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/switch-on-a-power-strip-s0027.html
+- toy_squeak: Squeaky Toy #1 by Breviceps https://freesound.org/people/Breviceps/sounds/468443/
+- toy_squeak: Squeaky Toy 6 by qubodup https://freesound.org/people/qubodup/sounds/861824/
+- train_horn: Train Horn #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/train-horn-3-s2847.html
+- train_horn: Train Horn #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/train-horn-2-s2846.html
+- train_horn: Train horn #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/train-horn-s0277.html
+- trap_snap: Trap by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/trap-s1234.html
+- tree_fall: Chainsaw and falling tree by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/chainsaw-and-falling-tree-s2750.html
+- turn_signal_tick: Car turn signals #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/car-turn-signals-2-s3107.html
+- twigs_snap: Broken twigs #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/broken-twigs-1-s1299.html
+- twigs_snap: Broken twigs #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/broken-twigs-2-s1300.html
+- typewriter_key: Typewriter snippet 03 (by cabled_mess) by cabled_mess https://freesound.org/people/cabled_mess/sounds/360601
+- underwater_deep: Underwater by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/underwater-s3430.html
+- velcro_rip: Velcro tape by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/velcro-tape-s0629.html
+- vinyl_rewind:  http://freesound.org/people/TasmanianPower/sounds/162493/
+- water_plop: Water Blop #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/water-blop-1-s3427.html
+- water_plop: Water Blop #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/water-blop-2-s3428.html
+- water_plop: Water Blop #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/water-blop-3-s3429.html
+- water_sizzle: Quenching, cooling #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/quenching-cooling-1-s1694.html
+- waves_rocks: Sea of the beach of Dellec #4 by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/sea-of-the-beach-of-dellec-4-s2567.html
+- waves_sand: Small Waves, Froth and Beach by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/small-waves-froth-and-beach-s1447.html
+- whip_crack: Whip crack #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whip-crack-4-s2952.html
+- whip_crack: Whip crack #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whip-crack-3-s2951.html
+- whip_swish: swish whip.wav (by blukotek) by blukotek https://freesound.org/people/blukotek/sounds/254871
+- whistle_person: wolf_whistle.wav by fauxpress https://freesound.org/people/fauxpress/sounds/42197/
+- whoosh_blade: Whoosh #2 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-2-s0573.html
+- whoosh_blade: Whoosh #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-1-s0572.html
+- whoosh_pipe: Whoosh #8 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-8-s1801.html
+- whoosh_pipe: Whoosh #7 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-7-s1800.html
+- whoosh_plank: Whoosh #6 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-6-s1799.html
+- whoosh_plank: Whoosh #9 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-9-s1802.html
+- whoosh_rope: Whoosh #4 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-4-s1796.html
+- whoosh_rope: Whoosh #3 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/whoosh-3-s1795.html
+- whoosh_spin: Boomerang or stick, passage by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/boomerang-or-stick-passage-s2032.html
+- whoosh_sweep: Straw broom by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/straw-broom-s0163.html
+- wind_gale: Strong Wind in a Village by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/strong-wind-in-a-village-s0625.html
+- wind_trees: Wind in a cornfield by Joseph Sardin (BigSoundBank.com) https://bigsoundbank.com/wind-in-a-cornfield-s1097.html
+- wings_flap: Flight of a pigeon by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/flight-of-a-pigeon-s0476.html
+- wolf_howl: 22_Lobo_aullando.wav by JoseAgudelo https://freesound.org/people/JoseAgudelo/sounds/472402/
+- yawn_person: Yawn #1 by BigSoundBank (bigsoundbank.com) https://bigsoundbank.com/yawn-1-s1406.html
+# Where the instruments come from
+
+All of it may be used in games you sell. CC0 asks for nothing. **MIT asks you to keep the notice below with every copy**: put it on the credits page of the game or in its folder.
+
+| Instruments | From | Licence |
+|---|---|---|
+| nylon steel bass celesta musicbox kalimba vibes accordion oohs choir ocarina, most of the drum kit | MuseScore_General and FluidR3 sound fonts (npm @librescore/sf3) | MIT |
+| piano spiccato violins celli basses harp flute oboe clarinet bassoon horn trumpet trombone tuba marimba glockenspiel violinsPizz celliPizz timpani, orchestra drums and cymbals | VSCO 2 Community Edition by Versilian Studios, Sam Gossner (npm @minicut/music-samples-1 and -2, npm tiny-orchestra) | CC0 1.0 |
+
+Trimmed, tuned, levelled and stored as OGG for this skill.
+
+## MIT notice
+
+MuseScore_General SoundFont (MIT, parts PD or CC0):
+
+MuseScore Drumline (MDL) samples (CC0) by S. Christian Collins & Amir Oosman
+Splendid Grand piano from AKAI S5000 (verified Public Domain)
+
+Marching Cymbals: open crash samples from Versilian Community Sample Library
+https://github.com/sgossner/VCSL (CC0) by Sam Gossner
+
+Adaptation for MuseScore_General Copyright © 2018-2021 S. Christian Collins
+Debian packaging, Metronome/documentation © 2018-2021 mirabilos <m@mirbsd.org>
+
+Fluid (R3) Mono GM soundfont (MIT):
+
+Mono version Copyright © 2014-2017 Michael Cowgill
+Temple Blocks instrument Copyright © 2002 Ethan Winer
+Drumline Cymbals Copyright © 2016 Michael Schorsch
+
+(Original Stereo version) Fluid (R3) GM SoundFont (MIT):
+
+Copyright © 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
+Inclusion into Debian derivatives © 2008 Toby Smithe
+
+Fluid was constructed in part from samples found in the public
+domain that I [Frank Wen] edited/cleaned/remixed/programmed and
+largely from recordings of my own and in conjunction with the
+people below who helped along the way: Suren M. Seron,
+Scott Hanan, Steve Aupperle, Chris Gillman, Alex Taubr,
+Chris Prola, Andrew Klenk, Winfried Hubbe, Dylan, Tim, Gort,
+Uros Katic, Ethan Winer (http://www.ethanwiner.com)
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.

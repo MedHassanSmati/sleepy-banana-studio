@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
+import { createAudio } from '../sound/audio.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 
 const $ = i => document.getElementById(i), B = document.body, V3 = THREE.Vector3;
@@ -47,6 +48,17 @@ const geo = name => { let m; lib[name].traverse(c => { if (c.isMesh && !m) m = c
   g.applyMatrix4(k); return g; };
 const face = (o, up) => { const n = o.n; for (const k in n) if (k.includes('Awake')) n[k].visible = up; else if (k.includes('Asleep')) n[k].visible = !up; };
 
+// ------------------------------------------------------------------ sound: real recordings, see sound/CREDITS.txt
+let A = null, amb = null, ambName = '';
+const snd = (n, o) => A?.play(n, o), sideOf = v => { tmpS.copy(v).project(cam); return clamp(tmpS.x, -1, 1) * .7; }, tmpS = new V3();
+function sndButton() { const m = A?.muted; $('snd').classList.toggle('no', !!m); $('snd').setAttribute('aria-pressed', !m); $('snd').setAttribute('aria-label', m ? 'Turn the sound on' : 'Turn the sound off'); }
+async function loadSound() { try { const { default: pack } = await import('../sound/pack.js'); A = createAudio({ pack, store: 'sb-sound', light: touch }); G.snz = 1.5; sndButton(); $('snd').hidden = false; G.beds = Object.fromEntries(Object.entries(pack.sounds).filter(([, s]) => s.loop && s.family === 'nature').map(([k, s]) => [s.group || k, k])); Object.values(G.beds).forEach(A.load); A.ready(); window.__sb.A = A; } catch (e) { console.warn('no sound', e); } }
+// what plays behind: a lullaby at night, all its instruments in the dream, only birds in the morning
+function mood(dt) { if (!A) return; const up = G.up && !st.in, off = st.off > .5, a = up ? 'morning' : st.in && st.t < 5.4 ? 'dreamair' : 'nightair', heat = off ? 0 : st.in ? (st.t > 5.4 ? .4 : 1) : .4;
+  if (a !== ambName && A.ctx?.state === 'running' && A.loaded(G.beds[a])) { amb?.stop(.8); ambName = a; amb = snd(a, { vol: .8 }); } const song = up ? null : 'lullaby'; if (song !== G.song) { G.song = song; A.music(song); } if (heat !== G.heat && A.song) { G.heat = heat; A.intensity(heat); } if (!A.song) G.heat = -1;
+  if (st.in !== G.wasIn) { if (G.wasIn !== undefined) snd(st.in ? 'dive' : 'whoosh'); G.wasIn = st.in; } const s = Math.round(st.t); if (s !== G.sec) { if (G.sec !== undefined && s > 1 && st.in) snd('whoosh', { vol: .8 }); G.sec = s; }
+  G.snz -= dt; if (G.snz < 0) { G.snz = rnd(3.4, 4.4); if (!up && !off && G.noise < 45) snd('snooze', { vol: st.in ? .45 : .8, pan: st.in ? 0 : .3 }); } }
+
 // ------------------------------------------------------------------ flying bits: 3D stars, Z letters, sound rings
 const tmp = new THREE.Object3D(), Q = [];
 class Pool { constructor(g, m, n) { this.m = new THREE.InstancedMesh(g, m, n); this.m.frustumCulled = false; this.m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.p = Array.from({ length: n }, () => ({ t: 9, l: 1 })); this.i = 0; S.add(this.m); }
@@ -79,12 +91,14 @@ class Toy {
     this.hit = new THREE.Mesh(new THREE.SphereGeometry(1.15, 8, 6), new THREE.MeshBasicMaterial({ visible: false })); this.hit.position.y = this.k.fly ? 1 : .85; this.hit.toy = this; this.g.add(this.hit); this.o.rotation.y = rnd(-.15, .15); face(this.o, false); tower.parent.add(this.g); }
   place() { const p = SPOT[this.name][wide ? 0 : 1]; this.p = p; this.g.scale.setScalar(wide ? .86 : .66); this.o.rotation.y = clamp(-p[0] * .09, -.42, .42); }
   mouth() { return this.g.localToWorld(new V3(0, this.k.fly ? 1.1 : 1.1, .6)); }
-  wake() { this.on = true; this.age = 0; face(this.o, true); this.sqV = 7; }
-  hush() { if (!this.on) return false; this.on = false; face(this.o, false); this.sqV = -9; this.z = .5; burst(this.mouth(), 18); return true; }
+  noise(v = 1) { this.sn = { clock: 1.05, rooster: 2.3, phone: 1.7, mosquito: 1.5, trumpet: 1.35, cat: 1.25 }[this.name]; snd('n' + this.name, { vol: v, pan: sideOf(this.mouth()), keep: true }); }
+  wake() { this.on = true; this.age = 0; if (!G.up) this.noise(); face(this.o, true); this.sqV = 7; }
+  hush() { if (!this.on) return false; this.on = false; face(this.o, false); this.sqV = -9; this.z = .5; burst(this.mouth(), 18); if (!G.up) A?.step('hushed', { hold: 4, pan: sideOf(this.mouth()) }); return true; }
   step(dt, T) { this.t += dt; const want = this.on ? 1 : 0; this.a += (want - this.a) * Math.min(1, dt * (want ? 12 : 7)); if (this.on) this.age += dt; const loud = this.on ? 1 + Math.min(.5, this.age * .13) : 1;
     spring(this, 'sq', 1, 190, 13, dt); this.o.scale.set(loud * (2 - this.sq), loud * this.sq, loud * (2 - this.sq)); this.k.f(this.o.n, this.t, this.a);
     const br = Math.sin(this.t * 1.6) * .02 * (1 - this.a); this.o.position.y = br; this.o.rotation.z = (1 - this.a) * (this.k.fly ? 0 : .10 * Math.sin(this.t * .8)) ; this.o.rotation.x = (1 - this.a) * .1;
     const p = this.p; this.g.position.set(p[0] + Math.sin(T * .5 + p[1]) * .07, p[1] + Math.sin(T * .8 + p[0]) * .1, p[2]);
+    if (this.on && !G.up && !st.in) { this.sn -= dt; if (this.sn < 0) this.noise(Math.min(1.25, .8 + this.age * .1)); }
     if (this.on) { this.z -= dt; if (this.z < 0) { this.z = .34; const v = this.mouth(); rings.put({ x: v.x, y: v.y, z: v.z + .2, s: (wide ? 1.25 : 1) * loud, l: .75, grow: true, face: true }); } } else { this.z -= dt; if (this.z < 0) { this.z = rnd(2.2, 4.2); if (!calm) zzz(this.g.localToWorld(new V3(-.55, 1.75, .3)), .17); } } }
 }
 const bubU = { mid: { value: new THREE.Color() }, top: { value: new THREE.Color() }, bot: { value: new THREE.Color() }, h: { value: 1 }, k: { value: 0 } };
@@ -120,7 +134,7 @@ function buildDream() {
   const n = 64, cl = new THREE.InstancedMesh(geo('cloudM'), farMat, n); for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, r = rnd(9, 26); tmp.position.set(Math.cos(a) * r, rnd(9, 6 * D), -Math.abs(Math.sin(a)) * r * .7 - 7); if (tmp.position.y < 4.45 * D && tmp.position.x < 5) tmp.position.x = 5 + Math.random() * 14; tmp.rotation.set(0, rnd(-.6, .6), 0); tmp.scale.setScalar(rnd(.7, 2.3)); tmp.updateMatrix(); cl.setMatrixAt(i, tmp.matrix); } cl.frustumCulled = false; DREAM.add(cl);
   const sn = 40, sm = new THREE.InstancedMesh(geo('star'), MAT.vinyl, sn); for (let i = 0; i < sn; i++) { tmp.position.set((i % 2 ? 1 : -1) * rnd(7.5, 15), rnd(7, 6 * D), rnd(-12, -4)); tmp.rotation.set(0, rnd(-.5, .5), rnd(-.4, .4)); tmp.scale.setScalar(rnd(.08, .24)); tmp.updateMatrix(); sm.setMatrixAt(i, tmp.matrix); } sm.frustumCulled = false; DREAM.add(sm);
   // he flies ahead on his pillow
-  pilot = new THREE.Group(); const b = get('Banana', true); face(b, false); b.position.set(0, .1, .1); const pl = get('cushB', true); pl.position.y = -1.15; pl.scale.set(1, 1, .8); pilot.add(b, pl); pilot.b = b; pilot.roll = 0; pilot.rollV = 0; pilot.position.set(0, 0, 0); DREAM.add(pilot); hitBox(pilot, 2.4, 1.6, () => { pilot.rollV = 11; burst(pilot.getWorldPosition(new V3()), 22, 1.1); }, 'him');
+  pilot = new THREE.Group(); const b = get('Banana', true); face(b, false); b.position.set(0, .1, .1); const pl = get('cushB', true); pl.position.y = -1.15; pl.scale.set(1, 1, .8); pilot.add(b, pl); pilot.b = b; pilot.roll = 0; pilot.rollV = 0; pilot.position.set(0, 0, 0); DREAM.add(pilot); hitBox(pilot, 2.4, 1.6, () => { pilot.rollV = 11; snd('whoosh'); snd('mumble', { delay: .15 }); burst(pilot.getWorldPosition(new V3()), 22, 1.1); }, 'him');
 
   // 1 Carry Me
   { const g = island(1, 'cushA', .3); carry = new THREE.Group(); g.add(carry); const C = lib.Carrier, Rr = lib.Rider; C.scale.multiplyScalar(1.6); Rr.scale.multiplyScalar(1.95); carry.add(C);
@@ -128,21 +142,21 @@ function buildDream() {
     const mc = new THREE.AnimationMixer(C); const w = mc.clipAction(clips.Carrier_Walk); w.timeScale = 1.35; w.play(); mix1.push(mc);
     carry.C = C; carry.Rr = Rr; carry.neck = bone(C, 'Head'); carry.b = {}; for (const n of ['LegUpperL', 'LegUpperR', 'LegLowerL', 'LegLowerR', 'ArmUpperL', 'ArmUpperR', 'ArmLowerL', 'ArmLowerR', 'Head', 'Body']) { const q = bone(Rr, n); carry.b[n] = q; q.q0 = q.quaternion.clone(); }
     carry.add(Rr); carry.gun = get('blaster'); carry.gun.scale.setScalar(.85); carry.add(carry.gun); carry.zs = ['ZombieA', 'ZombieB'].map((n, i) => { const z = lib[n]; z.traverse(c => { if (c.isMesh) c.material.color?.set('#b9c49a'); }); z.scale.multiplyScalar(i ? 1.35 : 1.3); const m = new THREE.AnimationMixer(z); m.clipAction(clips[n + '_Walk']).play(); mix1.push(m); const h = new THREE.Group(); h.add(z); g.add(h); h.a = i * Math.PI + .5; h.down = 0; return h; }); carry.shot = 0;
-    hitBox(g, 2.5, 1.5, () => { carry.shot = 1; const v = carry.gun.getWorldPosition(new V3()); burst(v, 26, 1.3); carry.zs.forEach(z => { z.down = 1.9; }); }, 'them'); }
+    hitBox(g, 2.5, 1.5, () => { carry.shot = 1; snd('shoot'); snd('tumble', { delay: .16 }); const v = carry.gun.getWorldPosition(new V3()); burst(v, 26, 1.3); carry.zs.forEach(z => { z.down = 1.9; }); }, 'them'); }
   // 2 the little sliding puzzle
   { const g = island(2, 'cushB', -.28); const t = get('tray'); t.scale.setScalar(.98); const s = new THREE.Group(); s.rotation.x = .5; s.position.set(0, .12, 0); s.add(t); g.add(s); g.tilt = s; const COL = ['#ffd42e', '#ff7f6b', '#8a6bf5', '#5fa0ff']; hole = [2, 2];
     let i = 0; for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) { if (x == 2 && y == 2) continue; const b = get('block', true); b.n.Skin.traverse(m => { if (m.isMesh) { m.material = MAT.vinyl.clone(); soft(m.material); m.material.color.set(COL[i % 4]); } }); b.c = [x, y]; b.scale.setScalar(.98); b.up = 0; b.hop = 0; face(b, false); s.add(b); b.position.set((x - 1) * 1.02, .24, (y - 1) * 1.02); const h = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ visible: false })); h.position.y = .5; h.fn = () => slide(b, true); h.label = 'a block'; b.add(h); clickable.push(h); tray.push(b); i++; } tray.next = 1.5; }
   // 3 the thing that giggles
-  { const g = island(3, 'cushC', .24); box = get('gift'); box.scale.setScalar(1.35); box.open = 0; box.openV = 0; box.hold = 0; g.add(box); hitBox(g, 1.9, 1.5, () => { box.hold = 2.4; box.openV = 9; burst(box.localToWorld(new V3(0, 1.6, 0)), 40, 1.5); }, 'the box'); }
+  { const g = island(3, 'cushC', .24); box = get('gift'); box.scale.setScalar(1.35); box.open = 0; box.openV = 0; box.hold = 0; g.add(box); hitBox(g, 1.9, 1.5, () => { box.hold = 2.4; snd('boxopen'); box.openV = 9; burst(box.localToWorld(new V3(0, 1.6, 0)), 40, 1.5); }, 'the box'); }
   // 4 the studio
-  { const g = island(4, 'cushA', -.2); padO = get('pad'); padO.scale.setScalar(1.35); padO.rotation.x = -.12; padO.hop = 0; padO.hopV = 0; g.add(padO); padO.position.set(0, .1, -.35); hitBox(g, 2, 1, () => { padO.hopV = 6; burst(padO.localToWorld(new V3(0, 1, .4)), 18); }, 'the controller');
+  { const g = island(4, 'cushA', -.2); padO = get('pad'); padO.scale.setScalar(1.35); padO.rotation.x = -.12; padO.hop = 0; padO.hopV = 0; g.add(padO); padO.position.set(0, .1, -.35); hitBox(g, 2, 1, () => { padO.hopV = 6; snd('yawnpad'); burst(padO.localToWorld(new V3(0, 1, .4)), 18); }, 'the controller');
     const c = get('clock', true), k = get('cat', true); for (const [o, x, z, r] of [[c, -1.7, 1.15, .4], [k, 1.65, 1.2, -.4]]) { o.scale.setScalar(.6); o.position.set(x, .02, z); o.rotation.y = r; face(o, false); g.add(o); } g.kids = [c, k]; }
   // 5 the mailbox, on a cloud
   { const g = new THREE.Group(); g.position.y = 5 * D; DREAM.add(g); isl[5] = g; g.az = .42; mail = get('mailbox'); mail.scale.setScalar(1.25); mail.open = 0; mail.openV = 0; mail.want = 0; g.add(mail); for (const [n, x, y, z, s] of [['cloud1', 0, -.75, 0, 1.45], ['cloud2', -1.9, -1.05, .8, 1.05], ['cloud2', 1.9, -1.1, .5, 1.15]]) { const c = get(n, true); c.traverse(m => { if (m.isMesh) m.material = cloudMat; }); c.position.set(x, y, z); c.scale.setScalar(s); g.add(c); }
-    hitBox(g, 1.9, 2, () => { mail.want = mail.want ? 0 : 1; if (mail.want) burst(mail.localToWorld(new V3(0, 1.7, .8)), 24); }, 'the mailbox'); }
+    hitBox(g, 1.9, 2, () => { mail.want = mail.want ? 0 : 1; snd(mail.want ? 'mailopen' : 'mailshut'); if (mail.want) burst(mail.localToWorld(new V3(0, 1.7, .8)), 24); }, 'the mailbox'); }
   DREAM.traverse(o => { if (o.isInstancedMesh) o.castShadow = o.receiveShadow = false; });
 }
-function slide(b, tap) { const dx = hole[0] - b.c[0], dy = hole[1] - b.c[1]; if (tap) { b.up = 1.4; face(b, true); b.hopV = 4; tray.next = 2.6; } if (Math.abs(dx) + Math.abs(dy) !== 1) return; const c = b.c; b.c = hole; hole = c; }
+function slide(b, tap) { const dx = hole[0] - b.c[0], dy = hole[1] - b.c[1]; if (tap) { snd('slideb'); b.up = 1.4; face(b, true); b.hopV = 4; tray.next = 2.6; } if (Math.abs(dx) + Math.abs(dy) !== 1) return; const c = b.c; b.c = hole; hole = c; }
 
 function stepDream(dt, T, st) { $('talk').style.visibility = 'hidden';
   for (let i = 1; i < 6; i++) { const g = isl[i]; g.visible = Math.abs(st - 1 - i) < 1.15; if (!g.visible) continue; g.position.y = i * D + Math.sin(T * .7 + i) * .12; g.rotation.y = g.az + Math.sin(T * .35 + i) * .06; g.rotation.z = Math.sin(T * .5 + i * 2) * .015; }
@@ -154,7 +168,7 @@ function stepDream(dt, T, st) { $('talk').style.visibility = 'hidden';
     carry.zs.forEach((z, i) => { z.down = Math.max(0, z.down - dt); const d = clamp(z.down * 3) * clamp((1.9 - z.down) * 6 + .3); if (!z.down) z.a += dt * .42; z.position.set(Math.sin(z.a) * 1.95, .02 + Math.sin(d * 3.14) * .5, Math.cos(z.a) * 1.75); z.rotation.set(-d * 1.5, z.a + Math.PI / 2 + .3, 0, 'YXZ'); }); }
   if (isl[2].visible) { tray.next -= dt; if (tray.next < 0) { tray.next = 1.25; const o = tray.filter(b => Math.abs(hole[0] - b.c[0]) + Math.abs(hole[1] - b.c[1]) === 1 && b !== tray.last); tray.last = pick(o); if (tray.last) slide(tray.last); }
     for (const b of tray) { const k = 1 - Math.exp(-dt * 11); b.position.x += ((b.c[0] - 1) * 1.02 - b.position.x) * k; b.position.z += ((b.c[1] - 1) * 1.02 - b.position.z) * k; if (b.up > 0) { b.up -= dt; if (b.up <= 0) face(b, false); } spring(b, 'hop', 0, 120, 9, dt); b.position.y = .24 + Math.max(0, b.hop); b.rotation.z = b.hop * .3; } }
-  if (isl[3].visible) { box.hold = Math.max(0, box.hold - dt); const g = Math.max(0, Math.sin(T * .9)) ** 6; spring(box, 'open', box.hold > 0 ? 1.15 : .06 + .5 * (Math.sin(T * 1.3) > -.2 ? 1 : 0), 60, 7, dt); box.n.Lid.rotation.x = -box.open; box.n.Eyes.position.y = box.n.Eyes.p0.y + (box.hold > 0 ? -.45 : box.open * 1.15 - .08); box.n.Eyes.position.x = Math.sin(T * .8) * .16; box.rotation.z = Math.sin(T * 46) * .035 * g; box.position.y = Math.abs(Math.sin(T * 23)) * .06 * g; }
+  if (isl[3].visible) { box.hold = Math.max(0, box.hold - dt); const g = Math.max(0, Math.sin(T * .9)) ** 6; if (g > .3 && !box.gig) { box.gig = 1; if (Math.abs(st - 4) < .4) snd('giggles', { vol: .8 }); } if (g < .05) box.gig = 0; spring(box, 'open', box.hold > 0 ? 1.15 : .06 + .5 * (Math.sin(T * 1.3) > -.2 ? 1 : 0), 60, 7, dt); box.n.Lid.rotation.x = -box.open; box.n.Eyes.position.y = box.n.Eyes.p0.y + (box.hold > 0 ? -.45 : box.open * 1.15 - .08); box.n.Eyes.position.x = Math.sin(T * .8) * .16; box.rotation.z = Math.sin(T * 46) * .035 * g; box.position.y = Math.abs(Math.sin(T * 23)) * .06 * g; }
   if (isl[4].visible) { spring(padO, 'hop', 0, 90, 7, dt); padO.position.y = .1 + Math.max(0, padO.hop); const s = 1 + Math.sin(T * 1.7) * .018; padO.scale.set(1.35 / s, 1.35 * s, 1.35 / s); isl[4].kids.forEach((k, i) => { k.rotation.z = Math.sin(T * 1.1 + i * 2) * .08; k.rotation.x = .12; }); padO.zt = (padO.zt || 0) - dt; if (padO.zt < 0) { padO.zt = 1.5; zzz(padO.localToWorld(new V3(rnd(-1, 1), 1.2, .3)), .22); } }
   if (isl[5].visible) { spring(mail, 'open', mail.want, 70, 8, dt); mail.n.Door.rotation.x = mail.open * 1.75; mail.n.Flag.rotation.x = (1 - mail.open) * 1.45; mail.n.Letter.position.z = mail.n.Letter.p0.z + mail.open * 1.15; mail.n.Letter.position.y = mail.n.Letter.p0.y + mail.open * .35 + Math.sin(T * 2.4) * .05 * mail.open; mail.n.Letter.rotation.y = mail.open * Math.sin(T * 1.3) * .2; mail.zt = (mail.zt || 0) - dt; if (mail.zt < 0 && !mail.want) { mail.zt = 1.8; zzz(mail.localToWorld(new V3(.2, 2.3, .8)), .22); } }
 }
@@ -208,10 +222,10 @@ const tc = [0, 1, 2, 3].map(() => new THREE.Color()), black = new THREE.Color('#
 let talkT; function talk(s, ms = 2000) { const e = $('talk'); e.textContent = s; e.classList.add('on'); clearTimeout(talkT); if (ms) talkT = setTimeout(() => e.classList.remove('on'), ms); }
 const say = (h, p, b) => { $('line').textContent = h; $('sub').innerHTML = p; $('act').textContent = b; };
 const HELLO = ['Shh. This website is asleep.', 'Tap the noisy ones to send them back to sleep. <b>Our games are in his dream.</b>', 'Sneak into his dream'];
-function wakeUp() { G.up = true; G.noise = 100; B.classList.add('awake'); face(hero, true); G.jumpV = 7; G.wobV = 2.4; G.shake = .5; toys.forEach(t => { if (!t.on) t.wake(); }); const s = Math.floor(G.slept), rec = s > G.best; if (rec) { G.best = s; try { localStorage.setItem('sb-best', s); } catch { } } say('Great. Now he’s awake.', `He slept for ${s} second${s === 1 ? '' : 's'}. ` + (rec ? 'That’s your best so far.' : `Your best is ${G.best}.`), 'Tuck him back in'); talk(pick(WOKE), 0); burst(hero.localToWorld(new V3(0, 3, 1)), 40, 1.5); navigator.vibrate?.(120); }
-function tuck() { G.up = G.on = false; G.noise = G.slept = G.hushed = 0; G.next = 2.4; B.classList.remove('awake'); face(hero, false); G.jumpV = -3; toys.forEach(t => { if (t.on) t.hush(); }); $('talk').classList.remove('on'); say(...HELLO); $('secs').textContent = '0 s asleep'; }
+function wakeUp() { G.up = true; snd('wokeup'); G.noise = 100; B.classList.add('awake'); face(hero, true); G.jumpV = 7; G.wobV = 2.4; G.shake = .5; toys.forEach(t => { if (!t.on) t.wake(); }); const s = Math.floor(G.slept), rec = s > G.best; if (rec) { G.best = s; try { localStorage.setItem('sb-best', s); } catch { } } say('Great. Now he’s awake.', `He slept for ${s} second${s === 1 ? '' : 's'}. ` + (rec ? 'That’s your best so far.' : `Your best is ${G.best}.`), 'Tuck him back in'); talk(pick(WOKE), 0); burst(hero.localToWorld(new V3(0, 3, 1)), 40, 1.5); navigator.vibrate?.(120); }
+function tuck() { snd('tuck'); G.snz = 3; toys.forEach(t => { if (t.on) t.hush(); }); G.up = G.on = false; G.noise = G.slept = G.hushed = 0; G.next = 2.4; B.classList.remove('awake'); face(hero, false); G.jumpV = -3; toys.forEach(t => { if (t.on) t.hush(); }); $('talk').classList.remove('on'); say(...HELLO); $('secs').textContent = '0 s asleep'; }
 function hush(t) { if (G.up || !t.hush()) return; G.on = true; G.hushed++; G.noise = Math.max(0, G.noise - 8); G.dreamV += 2.2; if (G.hushed === 4) talk('Mmm… good dream…'); if (G.hushed === 12) talk('Zzz… level twelve…'); }
-function poke() { if (G.up) { talk(pick(WOKE), 0); G.jumpV = 4; return; } G.on = true; G.noise += 16; G.wobV += 1.4; talk(pick(POKED)); }
+function poke() { if (G.up) { talk(pick(WOKE), 0); G.jumpV = 4; return; } G.on = true; snd('mumble'); G.noise += 16; G.wobV += 1.4; talk(pick(POKED)); }
 function game(dt) {
   if (!G.up && st.t < .08) { G.next -= dt; const awake = toys.filter(t => t.on); if (G.on) { G.slept += dt; $('secs').textContent = Math.floor(G.slept) + ' s asleep'; }
     if (G.next < 0 && (G.on || !awake.length)) { const a = toys.filter(t => !t.on && t !== G.last); if (a.length) { (G.last = G.on ? pick(a) : toys.find(t => t.name === 'clock')).wake(); } G.next = Math.max(.7, 2.1 - G.slept * .028) * rnd(.75, 1.25); }
@@ -248,8 +262,10 @@ addEventListener('click', e => { if (!st.ready || skip(e)) return; const o = aim
 addEventListener('pointermove', e => { st.px = e.clientX / W * 2 - 1; st.py = 1 - e.clientY / H * 2; if (touch || !st.ready) return; B.style.cursor = !skip(e) && aim(e) ? 'pointer' : ''; }, { passive: true });
 $('act').addEventListener('click', e => { if (G.up) { e.preventDefault(); tuck(); } });
 $('hush').addEventListener('click', () => { const t = toys.filter(t => t.on).sort((a, b) => b.age - a.age)[0]; if (t) hush(t); });
-$('cord').addEventListener('click', () => { const o = B.classList.toggle('off'); $('cord').setAttribute('aria-pressed', o); $('cl').textContent = o ? 'Good night.' : 'Leaving? Turn off the light.'; });
-$('mail').addEventListener('pointerenter', () => { if (mail) mail.want = 1; });
+$('cord').addEventListener('click', () => { const o = B.classList.toggle('off'); $('cord').setAttribute('aria-pressed', o); snd(o ? 'lampoff' : 'lampon'); $('cl').textContent = o ? 'Good night.' : 'Leaving? Turn off the light.'; });
+$('mail').addEventListener('pointerenter', () => { if (mail && !mail.want) { mail.want = 1; snd('mailopen'); } });
+$('snd').addEventListener('click', () => { if (!A) return; A.mute(); sndButton(); if (!A.muted) snd('uitap'); });
+addEventListener('click', e => { if (e.target.closest?.('nav a,.name,.go') && !(e.target.id === 'act' && G.up)) snd('uitap'); }, true);
 addEventListener('resize', size); new ResizeObserver(() => { tops = secs.map(s => s.offsetTop); }).observe(B);
 
 // ------------------------------------------------------------------ go
@@ -259,11 +275,12 @@ function frame(now) { requestAnimationFrame(frame); if (document.hidden) { last 
   if (meter) { fine++; if (now - meter.t > 1000) { meter.e.textContent = Math.round(fine * 1000 / (now - meter.t)) + ' fps, ' + Math.round(R.getPixelRatio() * 100) / 100 + 'x'; meter.t = now; fine = 0; } }
   // a slow phone gets fewer pixels, not fewer frames
   if (raw < .3) { slow = raw > .026 ? slow + 1 : Math.max(0, slow - 2); if (slow > 45 && st.q > .55) { st.q *= .82; slow = 0; size(); } } }
-function tick(dt, T) { st.off += ((B.classList.contains('off') && st.t > 5.2 ? 1 : 0) - st.off) * Math.min(1, dt * 5); camera(dt, T); BED.visible = !st.in; DREAM.visible = st.in && st.dream; game(dt); if (BED.visible) stepBed(dt, T); if (DREAM.visible) { stepDream(dt, T, st.t); stepPilot(dt, T); } stars.step(dt); zeds.step(dt); rings.step(dt); key.castShadow = true; R.render(S, cam); }
+function tick(dt, T) { st.off += ((B.classList.contains('off') && st.t > 5.2 ? 1 : 0) - st.off) * Math.min(1, dt * 5); camera(dt, T); BED.visible = !st.in; DREAM.visible = st.in && st.dream; game(dt); mood(dt); if (BED.visible) stepBed(dt, T); if (DREAM.visible) { stepDream(dt, T, st.t); stepPilot(dt, T); } stars.step(dt); zeds.step(dt); rings.step(dt); key.castShadow = true; R.render(S, cam); }
 (async () => {
   const got = [0, 0], tot = [360e3, 492e3], P = i => e => { got[i] = e.loaded; $('pc').textContent = Math.min(99, Math.round((got[0] + got[1]) / (tot[0] + tot[1]) * 100)) + '%'; };
   await Promise.all([load('bed.glb', P(0)), load('toys.glb', P(1))]); buildBed(); size(); st.t = read(); if (R.compileAsync) await R.compileAsync(S, cam).catch(() => { });
   st.ready = true; B.classList.add('ready'); last = performance.now(); requestAnimationFrame(frame);
+  loadSound();
   await Promise.all([load('dream.glb'), load('carry.glb')]); buildDream(); { const b = new THREE.Box3().setFromObject(lib.Carrier); carry.seat = (b.max.y - b.min.y) * .84 - .46; } size(); DREAM.visible = true; if (R.compileAsync) await R.compileAsync(S, cam).catch(() => { }); st.dream = true;
 })().catch(e => { console.error(e); B.classList.add('flat'); });
 window.__sb = { G, st, toys, tick, R, S, cam, carry: () => carry, lib, wakeUp, tuck, hush, get tris() { return R.info.render; } };
