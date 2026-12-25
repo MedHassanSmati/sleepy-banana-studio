@@ -249,8 +249,10 @@ $('mail').addEventListener('pointerenter', () => { if (mail) mail.want = 1; });
 addEventListener('resize', size); new ResizeObserver(() => { tops = secs.map(s => s.offsetTop); }).observe(B);
 
 // ------------------------------------------------------------------ go
-let last = 0, slow = 0, fine = 0;
+let last = 0, slow = 0, fine = 0, meter = null;
+if (location.hash === '#speed') { const e = document.createElement('div'); e.style.cssText = 'position:fixed;z-index:99;left:50%;top:64px;translate:-50%;background:#000;color:#fff;padding:4px 10px;border-radius:8px;font:700 16px monospace'; B.append(e); meter = { e, t: performance.now() }; }
 function frame(now) { requestAnimationFrame(frame); if (document.hidden) { last = now; return; } const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; tick(dt, now / 1000);
+  if (meter) { fine++; if (now - meter.t > 1000) { meter.e.textContent = Math.round(fine * 1000 / (now - meter.t)) + ' fps, ' + Math.round(R.getPixelRatio() * 100) / 100 + 'x'; meter.t = now; fine = 0; } }
   // a slow phone gets fewer pixels, not fewer frames
   if (raw < .3) { slow = raw > .026 ? slow + 1 : Math.max(0, slow - 2); if (slow > 45 && st.q > .55) { st.q *= .82; slow = 0; size(); } } }
 function tick(dt, T) { st.off += ((B.classList.contains('off') && st.t > 5.2 ? 1 : 0) - st.off) * Math.min(1, dt * 5); camera(dt, T); BED.visible = !st.in; DREAM.visible = st.in && st.dream; game(dt); if (BED.visible) stepBed(dt, T); if (DREAM.visible) { stepDream(dt, T, st.t); stepPilot(dt, T); } stars.step(dt); zeds.step(dt); rings.step(dt); key.castShadow = true; R.render(S, cam); }
