@@ -59,15 +59,17 @@ header.onlight{color:#0f1a63}
 .say p b{color:var(--ink);font-weight:800}
 .hero{position:absolute;z-index:4;left:64%;bottom:7svh;height:min(56svh,60vw);aspect-ratio:1016/1066;transform:translateX(-50%)}
 #nap{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;width:100%}
+#nap .up{position:absolute;inset:0}
 #nap img{width:100%;height:100%;display:block;transform-origin:50% 96%;animation:breathe 4.2s ease-in-out infinite;pointer-events:none}
 @keyframes breathe{50%{transform:scale(1.025,.968)}}
 .stir #nap img{animation:stir .34s ease-in-out infinite}
 @keyframes stir{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.8deg) scaleY(1.01)}}
+.awake #nap img:not(.up),body:not(.awake) #nap .up{visibility:hidden}
 .awake #nap img{animation:up .55s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes up{0%{transform:scale(1.12,.82)}45%{transform:scale(.9,1.14) translateY(-6%)}100%{transform:rotate(9deg)}}
+@keyframes up{0%{transform:scale(1.12,.82)}45%{transform:scale(.9,1.14) translateY(-6%)}100%{transform:none}}
 #talk{position:absolute;z-index:8;right:74%;top:16%;width:max-content;max-width:min(250px,44vw);background:#fff8dd;color:#0f1a63;font-weight:800;line-height:1.25;padding:13px 17px;border-radius:22px 22px 4px 22px;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:.2s;pointer-events:none}
 #talk.on{opacity:1;transform:none}
-.noise{position:absolute;z-index:8;width:88px;height:88px;margin:-44px 0 0 -44px;padding:0;border:0;background:none;cursor:pointer;font-size:62px;line-height:88px;text-align:center;animation:ring .16s linear infinite;touch-action:manipulation}
+.noise{position:absolute;z-index:8;width:112px;height:112px;margin:-56px 0 0 -56px;padding:0;border:0;background:none;cursor:pointer;animation:ring .16s linear infinite;touch-action:manipulation}
 .noise.late{animation-duration:.09s}
 .noise img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 @keyframes ring{0%,100%{transform:rotate(-9deg) scale(var(--k,1))}50%{transform:rotate(9deg) scale(var(--k,1))}}
@@ -82,7 +84,7 @@ header.onlight{color:#0f1a63}
 #dream h2{font-size:clamp(40px,7vw,104px);opacity:var(--in,0);transform:scale(calc(.6 + .4*var(--in,0)))}
 #dream img{width:min(30svh,46vw);display:block;margin:0 auto 24px;opacity:var(--in,0);transform:translateY(calc(60px - 60px*var(--in,0))) rotate(-24deg)}
 #rim{position:absolute;z-index:11;left:var(--x,70%);top:var(--y,24%);width:calc(var(--r,60px)*2);height:calc(var(--r,60px)*2);transform:translate(-50%,-50%);border-radius:50%;border:5px solid #fff;padding:0;background:none;cursor:pointer;color:#0f1a63;font:400 clamp(15px,1.4vw,19px)/1.05 "Titan One",sans-serif}
-#rim span{display:block;padding:0 12%}
+#rim span{display:block;text-align:center}
 .dot{position:absolute;z-index:9;border-radius:50%;background:#fff}
 .awake #dream,.awake #rim,.awake .dot{visibility:hidden}
 .scrolled.awake #dream{visibility:visible}
@@ -90,14 +92,14 @@ header.onlight{color:#0f1a63}
 .say{left:20px;right:20px;width:auto;top:82px}.say h1{font-size:clamp(36px,10.6vw,50px)}.say p{margin:10px 0 14px;font-size:17px;line-height:1.4}
 .hero{left:52%;bottom:13svh;height:min(38svh,92vw)}
 .meter{left:20px;right:20px;width:auto;bottom:max(22px,3svh)}.moon{top:auto;bottom:41svh;right:auto;left:7%;width:62px}.awake .moon{opacity:0}.sun{top:-60px;right:-50px}
-#talk{right:58%;top:-17%}.go{font-size:17px;padding:15px 20px 14px}}
+#talk{right:58%;top:-8%}#rim{font-size:14px;border-width:4px}.noise{width:92px;height:92px;margin:-46px 0 0 -46px}.go{font-size:17px;padding:15px 20px 14px}}
 </style>
 <section id="bed" aria-label="Keep him asleep">
  <div class="room" id="room">
   <div class="sun"></div><img class="moon" src="assets/moon.webp" alt="">
   <div class="floor"></div>
   <div class="say"><h1 id="line">Shh. This website is asleep.</h1><p id="sub">Tap the noisy things before they wake him. <b>Our games are in his dream.</b></p><a class="go" id="act" href="#games">Sneak into his dream</a></div>
-  <div class="hero" id="hero"><button id="nap" aria-label="Poke the sleeping banana"><img src="assets/banana.webp" alt="A banana in a blue nightcap, asleep, hugging a pillow" width="1016" height="1066"></button><div id="talk" role="status"></div></div>
+  <div class="hero" id="hero"><button id="nap" aria-label="Poke the sleeping banana"><img src="assets/banana.webp" alt="A banana in a blue nightcap, asleep, hugging a pillow" width="1016" height="1066"><img class="up" src="assets/awake.webp" alt="" width="839" height="884"></button><div id="talk" role="status"></div></div>
   <div class="meter"><span>Noise</span><div class="track"><div id="bar"></div></div><span id="secs">0 s asleep</span></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <i class="dot" id="d1"></i><i class="dot" id="d2"></i>
@@ -174,15 +176,15 @@ body.off,.off #contact{background:#050824}
 <script>
 {
 const $=i=>document.getElementById(i),B=document.body,room=$('room'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// Noisy things. When a sprite file exists, put its path in img and it replaces the emoji.
-const NOISES=[{e:'⏰',n:'alarm clock'},{e:'🐓',n:'rooster'},{e:'📱',n:'phone'},{e:'🦟',n:'mosquito'},{e:'🎺',n:'trumpet'},{e:'🥁',n:'drum'}];
-const POKED=['Five more minutes…','Mmh. No.','Is it Monday?','I was winning.','Zzz… boss level…'];
-const WOKE=["I'm awake. I'm just resting my eyes.",'Who. Was. That.','I had one level left!'];
+const NOISES=[['clock','alarm clock'],['rooster','rooster'],['phone','phone'],['mosquito','mosquito'],['trumpet','trumpet'],['cat','cat with a pot']].map(([f,n])=>({n,img:`assets/${f}.webp`}));
+for(const n of NOISES)new Image().src=n.img;
+const POKED=['Five more minutes…','Mmh. No.','Is it Monday?',"I'm not asleep. I'm resting my eyes.",'I was winning.','Zzz… boss level…'];
+const WOKE=['Who. Was. That.','I had one level left!','This had better be a five-star review.'];
 const pick=a=>a[Math.random()*a.length|0];
-let noise=0,slept=0,best=0,started=false,next=1.6,list=[],prog=0,hushed=0,last=performance.now(),talkT,W=0,H=0,P=[];
+let zt=0,noise=0,slept=0,best=0,started=false,next=1.6,list=[],prog=0,hushed=0,last=performance.now(),talkT,W=0,H=0,P=[];
 try{best=+localStorage.getItem('sb-best')||0}catch{}
 const awake=()=>B.classList.contains('awake');
-function talk(t,ms=1900){$('talk').textContent=t;$('talk').classList.add('on');clearTimeout(talkT);if(ms)talkT=setTimeout(()=>$('talk').classList.remove('on'),ms)}
+function talk(t,ms=1900){P=P.filter(p=>p.k!='z');zt=ms/1000;$('talk').textContent=t;$('talk').classList.add('on');clearTimeout(talkT);if(ms)talkT=setTimeout(()=>$('talk').classList.remove('on'),ms)}
 
 // ---------- particles: Z letters, star dust ----------
 const cx=$('fx').getContext('2d'),starImg=new Image;starImg.src='assets/star.webp';
@@ -191,7 +193,6 @@ const sky=Array.from({length:26},()=>({x:Math.random(),y:Math.random()*.62,s:5+M
 function burst(x,y,n=20){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=90+Math.random()*260;P.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,g:420,r:Math.random()*6,vr:Math.random()*9-4,s:9+Math.random()*17,t:0,l:.55+Math.random()*.5})}
  for(let i=0;i<9;i++){const a=Math.random()*6.3;P.push({k:'p',x,y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,g:-30,r:0,vr:0,s:16+Math.random()*18,t:0,l:.5})}}
 function head(){const h=$('hero').getBoundingClientRect(),r=room.getBoundingClientRect();return{x:h.left-r.left+h.width*.36,y:h.top-r.top+h.height*.3,w:h.width,h:h.height,l:h.left-r.left,t:h.top-r.top}}
-let zt=0;
 function draw(dt,now){cx.clearRect(0,0,W,H);
  if(!awake())for(const s of sky){if(W<=760?(s.y<.44&&s.y>.09):(s.x<.44&&s.y>.2))continue;cx.globalAlpha=calm?.6:.4+.4*Math.sin(now/900+s.p);if(starImg.complete)cx.drawImage(starImg,s.x*W,s.y*H,s.s,s.s)}
  zt-=dt;if(zt<0&&!awake()&&!calm){zt=1.1;const h=head();P.push({k:'z',x:h.x,y:h.y,vx:-20,vy:-46,g:0,r:-.2,vr:.1,s:20,t:0,l:2.7})}
@@ -205,11 +206,11 @@ function draw(dt,now){cx.clearRect(0,0,W,H);
 // ---------- the game ----------
 function spots(){const h=head(),m=W<=760;return m?[[.14,h.t+h.h*.55],[.88,h.t+h.h*.62],[.12,h.t+h.h*.98],[.9,h.t+h.h*1.0]].map(([a,y])=>[a*W,y]):[[h.l-70,h.t+h.h*.2],[h.l-60,h.t+h.h*.72],[h.l+h.w+70,h.t+h.h*.32],[h.l+h.w+75,h.t+h.h*.82],[h.l+h.w*.8,h.t-50]]}
 function add(){const free=spots().filter(s=>!list.some(n=>Math.hypot(n.x-s[0],n.y-s[1])<70));if(!free.length)return;
- const[x,y]=pick(free),d=pick(NOISES),b=document.createElement('button');b.className='noise';b.setAttribute('aria-label','Hush the '+d.n);b.style.left=Math.max(46,Math.min(W-46,x))+'px';b.style.top=Math.min(H-70,y)+'px';
- if(d.img){const i=new Image;i.src=d.img;i.alt='';b.append(i)}else b.textContent=d.e;
+ const[x,y]=pick(free),d=pick(NOISES),b=document.createElement('button');b.className='noise';b.setAttribute('aria-label','Hush the '+d.n);b.style.left=Math.max(48,Math.min(W-48,x))+'px';b.style.top=Math.min(H-70,y)+'px';
+ const i=new Image;i.src=d.img;i.alt='';i.draggable=false;b.append(i);
  const n={b,x,y,t:0};b.addEventListener('pointerdown',()=>hush(n));b.addEventListener('click',()=>hush(n));room.append(b);list.push(n)}
 function hush(n){if(!list.includes(n))return;started=true;list=list.filter(o=>o!==n);n.b.remove();burst(n.x,n.y);noise=Math.max(0,noise-7);hushed++;place();if(hushed==4)talk('Mmm… good dream…')}
-function wake(){list.forEach(n=>n.b.remove());list=[];B.classList.add('awake');P=P.filter(p=>p.k!='z');B.classList.remove('stir');const s=Math.round(slept),rec=s>best;if(rec){best=s;try{localStorage.setItem('sb-best',s)}catch{}}
+function wake(){list.forEach(n=>n.b.remove());list=[];B.classList.add('awake');P=P.filter(p=>p.k!='z');B.classList.remove('stir');const s=Math.floor(slept),rec=s>best;if(rec){best=s;try{localStorage.setItem('sb-best',s)}catch{}}
  noise=100;$('line').textContent='Great. Now he’s awake.';$('sub').textContent=`He slept for ${s} second${s==1?'':'s'}. `+(rec?'That’s your best so far.':`Your best is ${best}.`);$('act').textContent='Tuck him back in';
  talk(pick(WOKE),0);const h=head();burst(h.x,h.y,34);navigator.vibrate?.(120)}
 function tuck(){B.classList.remove('awake');noise=slept=hushed=0;started=false;next=1.4;$('talk').classList.remove('on');$('line').textContent='Shh. This website is asleep.';$('sub').innerHTML='Tap the noisy things before they wake him. <b>Our games are in his dream.</b>';$('act').textContent='Sneak into his dream';place()}
