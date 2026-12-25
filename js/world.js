@@ -116,7 +116,7 @@ const POST = (() => { const rt = (s, o) => new THREE.WebGLRenderTarget(4, 4, { t
 // ------------------------------------------------------------------ loading
 const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), lib = {}, clips = {};
 async function load(file, onP) {
-  const g = await L.loadAsync(new URL('../models/' + file, import.meta.url).href, onP);
+  const { default: b64 } = await import('../models/' + file.replace('.glb', '.js')), g = await L.parseAsync(Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer, '');
   g.scene.updateMatrixWorld(true);
   g.scene.traverse(o => { if (!o.isMesh) return; const m = MAT[o.material.name]; if (m) o.material = m; else if (o.material.map) { o.material = soft(new THREE.MeshStandardMaterial({ map: o.material.map, roughness: .45, envMapIntensity: .45 })); } else { o.material = soft(o.material); o.material.envMapIntensity = .5; } o.castShadow = o.receiveShadow = true; });
   for (const c of [...g.scene.children]) lib[c.name] = c;
