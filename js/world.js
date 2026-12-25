@@ -148,9 +148,9 @@ function stepDream(dt, T, st) { $('talk').style.visibility = 'hidden';
   for (let i = 1; i < 6; i++) { const g = isl[i]; g.visible = Math.abs(st - 1 - i) < 1.15; if (!g.visible) continue; g.position.y = i * D + Math.sin(T * .7 + i) * .12; g.rotation.y = g.az + Math.sin(T * .35 + i) * .06; g.rotation.z = Math.sin(T * .5 + i * 2) * .015; }
   if (isl[1].visible) { mix1.forEach(m => m.update(dt)); carry.shot = Math.max(0, carry.shot - dt * 1.6); const a = T * .55, r = .72; carry.position.set(Math.sin(a) * r, 0, Math.cos(a) * r * .7); carry.rotation.y = Math.sin(T * .55) * .35;
     // the small one sits on the big one's neck, legs over the shoulders
-    const b = carry.b, q = (n, x, y, z) => { b[n].quaternion.copy(b[n].q0).multiply(tq.setFromEuler(te.set(x, y, z))); };
-    q('LegUpperL', -1.45, 0, .1); q('LegUpperR', -1.45, 0, -.1); q('LegLowerL', 1.35, 0, 0); q('LegLowerR', 1.35, 0, 0); q('ArmUpperL', -1.35 - carry.shot * .4, 0, .1); q('ArmUpperR', -1.35 - carry.shot * .4, 0, -.1); q('ArmLowerL', -.15, 0, 0); q('ArmLowerR', -.15, 0, 0); q('Head', Math.sin(T * 2) * .06, Math.sin(T * 1.1) * .3, 0);
-    const bob = Math.abs(Math.sin(T * 5.2)) * .06; carry.Rr.position.set(0, carry.seat + bob, -.16); carry.Rr.rotation.set(.05 + Math.sin(T * 5.2) * .05 - carry.shot * .25, 0, Math.sin(T * 2.6) * .07); carry.gun.position.set(0, carry.seat + 1.2 + bob, .72 - carry.shot * .2); carry.gun.rotation.x = -carry.shot * .3;
+    const bob = Math.abs(Math.sin(T * 5.2)) * .06; carry.Rr.position.set(0, carry.seat + bob, -.16); carry.Rr.rotation.set(.05 + Math.sin(T * 5.2) * .05 - carry.shot * .25, 0, Math.sin(T * 2.6) * .07); carry.gun.position.set(0, carry.seat + 1.06 + bob, .8 - carry.shot * .2); carry.gun.rotation.x = -carry.shot * .3;
+    const b = carry.b, at = (x, y, z) => carry.localToWorld(new V3(x, y, z)), sy = carry.seat + bob; for (const n in b) b[n].quaternion.copy(b[n].q0); b.Head.rotation.y += Math.sin(T * 1.1) * .25; carry.updateMatrixWorld(true);
+    for (const s of ['L', 'R']) { const k = s === 'L' ? 1 : -1; aimBone(b['LegUpper' + s], b['LegLower' + s], at(k * .95, sy + .42, .5)); hang(b['LegLower' + s], b['LegUpper' + s], at(k * .78, sy - .35, 1.5)); aimBone(b['ArmUpper' + s], b['ArmLower' + s], at(k * .75, sy + .62, .3)); hang(b['ArmLower' + s], b['ArmUpper' + s], at(k * -.02, sy + 1.02, .8 - carry.shot * .2)); }
     carry.zs.forEach((z, i) => { z.down = Math.max(0, z.down - dt); const d = clamp(z.down * 3) * clamp((1.9 - z.down) * 6 + .3); if (!z.down) z.a += dt * .42; z.position.set(Math.sin(z.a) * 1.95, .02 + Math.sin(d * 3.14) * .5, Math.cos(z.a) * 1.75); z.rotation.set(-d * 1.5, z.a + Math.PI / 2 + .3, 0, 'YXZ'); }); }
   if (isl[2].visible) { tray.next -= dt; if (tray.next < 0) { tray.next = 1.25; const o = tray.filter(b => Math.abs(hole[0] - b.c[0]) + Math.abs(hole[1] - b.c[1]) === 1 && b !== tray.last); tray.last = pick(o); if (tray.last) slide(tray.last); }
     for (const b of tray) { const k = 1 - Math.exp(-dt * 11); b.position.x += ((b.c[0] - 1) * 1.02 - b.position.x) * k; b.position.z += ((b.c[1] - 1) * 1.02 - b.position.z) * k; if (b.up > 0) { b.up -= dt; if (b.up <= 0) face(b, false); } spring(b, 'hop', 0, 120, 9, dt); b.position.y = .24 + Math.max(0, b.hop); b.rotation.z = b.hop * .3; } }
@@ -158,7 +158,11 @@ function stepDream(dt, T, st) { $('talk').style.visibility = 'hidden';
   if (isl[4].visible) { spring(padO, 'hop', 0, 90, 7, dt); padO.position.y = .1 + Math.max(0, padO.hop); const s = 1 + Math.sin(T * 1.7) * .018; padO.scale.set(1.35 / s, 1.35 * s, 1.35 / s); isl[4].kids.forEach((k, i) => { k.rotation.z = Math.sin(T * 1.1 + i * 2) * .08; k.rotation.x = .12; }); padO.zt = (padO.zt || 0) - dt; if (padO.zt < 0) { padO.zt = 1.5; zzz(padO.localToWorld(new V3(rnd(-1, 1), 1.2, .3)), .22); } }
   if (isl[5].visible) { spring(mail, 'open', mail.want, 70, 8, dt); mail.n.Door.rotation.x = mail.open * 1.75; mail.n.Flag.rotation.x = (1 - mail.open) * 1.45; mail.n.Letter.position.z = mail.n.Letter.p0.z + mail.open * 1.15; mail.n.Letter.position.y = mail.n.Letter.p0.y + mail.open * .35 + Math.sin(T * 2.4) * .05 * mail.open; mail.n.Letter.rotation.y = mail.open * Math.sin(T * 1.3) * .2; mail.zt = (mail.zt || 0) - dt; if (mail.zt < 0 && !mail.want) { mail.zt = 1.8; zzz(mail.localToWorld(new V3(.2, 2.3, .8)), .22); } }
 }
-const tq = new THREE.Quaternion(), te = new THREE.Euler();
+// turn a bone so that its child (or, for the last bone, its own length) points at a place in the world
+const tq = new THREE.Quaternion(), tp = new THREE.Quaternion(), va = new V3(), vb = new V3(), vc = new V3();
+function turn(b, from, to) { tq.setFromUnitVectors(from.normalize(), to.normalize()); b.parent.getWorldQuaternion(tp); b.quaternion.premultiply(tp.clone().invert().multiply(tq).multiply(tp)); b.updateMatrixWorld(true); }
+function aimBone(b, child, w) { b.getWorldPosition(va); child.getWorldPosition(vb); turn(b, vb.sub(va), vc.copy(w).sub(va)); }
+function hang(b, up, w) { b.getWorldPosition(va); up.getWorldPosition(vb); turn(b, vc.copy(va).sub(vb), vb.copy(w).sub(va)); }
 
 // ------------------------------------------------------------------ the camera: one stop per section
 // sh: where the subject sits on screen (share of the width / height, from the middle)
@@ -260,6 +264,6 @@ function tick(dt, T) { st.off += ((B.classList.contains('off') && st.t > 5.2 ? 1
   const got = [0, 0], tot = [360e3, 492e3], P = i => e => { got[i] = e.loaded; $('pc').textContent = Math.min(99, Math.round((got[0] + got[1]) / (tot[0] + tot[1]) * 100)) + '%'; };
   await Promise.all([load('bed.glb', P(0)), load('toys.glb', P(1))]); buildBed(); size(); st.t = read(); if (R.compileAsync) await R.compileAsync(S, cam).catch(() => { });
   st.ready = true; B.classList.add('ready'); last = performance.now(); requestAnimationFrame(frame);
-  await Promise.all([load('dream.glb'), load('carry.glb')]); buildDream(); { const b = new THREE.Box3().setFromObject(lib.Carrier); carry.seat = (b.max.y - b.min.y) * .84 - .62; } size(); DREAM.visible = true; if (R.compileAsync) await R.compileAsync(S, cam).catch(() => { }); st.dream = true;
+  await Promise.all([load('dream.glb'), load('carry.glb')]); buildDream(); { const b = new THREE.Box3().setFromObject(lib.Carrier); carry.seat = (b.max.y - b.min.y) * .84 - .46; } size(); DREAM.visible = true; if (R.compileAsync) await R.compileAsync(S, cam).catch(() => { }); st.dream = true;
 })().catch(e => { console.error(e); B.classList.add('flat'); });
 window.__sb = { G, st, toys, tick, R, S, cam, carry: () => carry, lib, wakeUp, tuck, hush, get tris() { return R.info.render; } };
