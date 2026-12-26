@@ -3,7 +3,7 @@
 // discord: put a game's own server here. Without one, the button goes to the studio's server.
 export const DISCORD = 'https://discord.gg/zybdasuHT5';
 export default [
-  { id: 'carry-me', name: 'Carry Me', up: 0, play: 'https://carry-me-online.medhassansmati.workers.dev', store: null, trailer: null, discord: null, status: 'In the making, for the web.',
+  { id: 'carry-me', name: 'Carry Me', up: 0, play: null, store: null, trailer: null, discord: null, status: 'In the making, for the web.',
     text: 'Two players, one very bad plan. The big one runs. The small one sits on his shoulders and holds the only gun.',
     how: ['One of you is the legs. One of you is the gun. You are chained together.', 'Turn too hard and the rider falls off. Go back and pick him up.', 'Play alone, side by side on one computer, or online with a friend.'],
     look: ['#4a1f86', '#ffffff', '#ffb52e'], pics: ['Wave four at the fair', 'The ticket booth is no safer', 'Popcorn and trouble', 'Pick your heroes'] },
@@ -19,7 +19,7 @@ export default [
     text: 'Pack the truck, tie it down, then drive like the eggs are paid for. They are.',
     how: ['Fit the cargo on the bed and find the balance.', 'Tie the ropes. Then add one more rope.', 'Hills, bridges, holes and one very large loop. Whatever arrives gets paid.'],
     look: ['#a5dcf7', '#3a1f0f', '#e23a2a'], pics: ['The old pickup', 'Pack it well', 'Careful with the eggs', 'Yes, with the cargo on'] },
-  { id: 'moon-loop', name: 'Moon Loop', up: 0, play: 'https://moon-loop.medhassansmati.workers.dev', store: null, trailer: null, discord: null, status: 'In the making, for the web.',
+  { id: 'moon-loop', name: 'Moon Loop', up: 0, play: null, store: null, trailer: null, discord: null, status: 'In the making, for the web.',
     text: 'The moon is filthy. Sweep a loop around it and everything inside is yours, until somebody cuts your line.',
     how: ['Leave home, draw a loop, get back. Now it is clean, and it is yours.', 'Cross a rival\'s line and he loses everything he drew.', 'Pick a cleaner. There is a grandma, a duck, and of course a banana.'],
     look: ['#1a1742', '#ffffff', '#35d07f'], pics: ['It needs a wash', 'Out for a loop', 'Clean, and yours', 'Pirates have brooms too'] },
