@@ -225,7 +225,7 @@ const up = new V3(0, 1, 0), breathe = (o, T, k = 1) => { const b = Math.sin(T * 
 // ------------------------------------------------------------------ inside: three rooms
 const MOODS_ON = true; let carry, mail, padO, tv, coin, cush, bigGift; const mixers = [], shows = [];
 // 1 = phone game, the television stands up for it
-const GAMES = LIST.map(g => [g.id, g.up]);
+const GAMES = LIST.map(g => [g.id, g.trailer ? g.up : 0, g.trailer]);
 function shell(k, wall, floor, trim, rug) { const g = SET[k], add = (geo_, c, x, y, z, fl) => { const m = new THREE.Mesh(geo_, shellMat(c, fl)); if (fl) MIR.hide.push(m); m.position.set(x, y, z); m.receiveShadow = true; g.add(m); return m; };
   g.sh = [add(new THREE.PlaneGeometry(90, 60), wall, 0, 20, -4.3), add(new THREE.PlaneGeometry(90, 40), floor, 0, 0, 10, true)]; g.sh[1].rotation.x = -Math.PI / 2; g.sh[2] = add(new THREE.BoxGeometry(90, .56, .3), trim, 0, .28, -4.2); const r = get(rug); g.add(r); const w = get('window', true); w.position.set(3.7, 5.0, -4.1); w.scale.setScalar(.78); g.add(w); return g; }
 function buildRooms() {
@@ -305,7 +305,7 @@ let party = 0, rain; function stepBananas(dt, T) { nanas.forEach((o, i) => { spr
 const film = document.createElement('video'); Object.assign(film, { muted: true, loop: true, playsInline: true, preload: 'none' }); film.setAttribute('muted', ''); film.setAttribute('playsinline', '');
 const texL = new THREE.TextureLoader(), pics = {}, media = n => new URL('../media/' + n, import.meta.url).href; let filmT = null, filmOf = -1;
 const flat = t => { t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
-function pickVideo() { if (!tv) return; const [n, up] = GAMES[G.show], U = tv.s.material.uniforms, me = G.show; pics[n] ||= flat(texL.load(media(n + '.jpg'))); tv.up = up; tv.fuzz = .32; tv.next = pics[n]; tv.nextUp = up; filmOf = -1; if (calm) return; film.src = media(n + '.mp4'); film.play().then(() => { if (me === G.show) filmOf = me; }).catch(() => { }); }
+function pickVideo() { if (!tv) return; const [n, up, clip] = GAMES[G.show], U = tv.s.material.uniforms, me = G.show; pics[n] ||= flat(texL.load(media(n + '.jpg'))); tv.up = up; tv.fuzz = .32; tv.next = pics[n]; tv.nextUp = up; filmOf = -1; if (calm || !clip) { film.pause(); film.removeAttribute('src'); return; } film.src = new URL('../' + clip, import.meta.url).href; film.play().then(() => { if (me === G.show) filmOf = me; }).catch(() => { }); }
 function playFilm(on) { if (calm || !tv) return; if (on) { if (film.src && film.paused) film.play().catch(() => { }); } else film.pause(); }
 const bigScreen = () => showPage(GAMES[G.show][0]);
 function stepTV(dt, T) { const U = tv.s.material.uniforms; spring(tv, 'a', tv.up ? 1 : 0, 60, 9, dt); tv.n.Frame.rotation.z = -tv.a * Math.PI / 2; const h = 3.05; tv.n.Frame.position.y = h - .05 - tv.a * .33; if (tv.fuzz > 0) { tv.fuzz -= dt; U.n.value = 1 + (T * 30 | 0) % 60; if (tv.fuzz < .2 && tv.next) { U.a.value = U.b.value = tv.next; U.u.value = tv.nextUp; } } else U.n.value = 0;

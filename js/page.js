@@ -4,8 +4,8 @@ const $ = id => document.getElementById(id), P = $('page'), B = document.body, e
 const file = f => new URL('../' + f, import.meta.url).href, rest = () => [...document.querySelectorAll('body>header,body>main')];
 let open = null, back = null;
 function draw(i, sound) {
-  const g = GAMES[i], n = GAMES[(i + 1) % GAMES.length], [bg, ink, hot] = g.look; P.style.cssText = `--bg:${bg};--fg:${ink};--hot:${hot}`; P.classList.toggle('up', !!g.up); P.classList.toggle('dk', parseInt(hot.slice(1, 3), 16) * .3 + parseInt(hot.slice(3, 5), 16) * .59 + parseInt(hot.slice(5), 16) * .11 > 140);
-  const v = el('video', { controls: true, playsInline: true, loop: true, preload: 'metadata', poster: file(`media/${g.id}.jpg`), src: file(g.trailer || `media/${g.id}.mp4`) }); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', g.name + (g.trailer ? ', trailer' : ', gameplay'));
+  const g = GAMES[i], n = GAMES[(i + 1) % GAMES.length], [bg, ink, hot] = g.look; P.style.cssText = `--bg:${bg};--fg:${ink};--hot:${hot}`; P.classList.toggle('up', !!g.up); P.classList.toggle('wait', !g.trailer); P.classList.toggle('dk', parseInt(hot.slice(1, 3), 16) * .3 + parseInt(hot.slice(3, 5), 16) * .59 + parseInt(hot.slice(5), 16) * .11 > 140);
+  const v = g.trailer ? el('video', { controls: true, playsInline: true, loop: true, preload: 'metadata', poster: file(`media/${g.id}.jpg`), src: file(g.trailer) }) : el('img', { className: 'soon', src: file(`media/${g.id}.jpg`), alt: 'Coming soon', width: 1280, height: 720 }); if (g.trailer) { v.setAttribute('playsinline', ''); v.setAttribute('aria-label', g.name + ', trailer'); }
   const acts = el('div', { className: 'acts' }); if (g.play) acts.append(el('a', { className: 'go', href: g.play, target: '_blank', rel: 'noopener', textContent: 'Play it now' })); if (g.store) acts.append(el('a', { className: 'go', href: g.store, target: '_blank', rel: 'noopener', textContent: 'Get it on Google Play' }));
   acts.append(el('a', { className: g.play || g.store ? 'go w' : 'go', href: g.discord || DISCORD, target: '_blank', rel: 'noopener', textContent: g.play || g.store ? 'Join the Discord' : 'Follow it on Discord' }));
   P.replaceChildren(
@@ -14,7 +14,7 @@ function draw(i, sound) {
     el('ol', { className: 'how' }, ...g.how.map(t => el('li', { textContent: t }))),
     el('div', { className: 'pics', tabIndex: 0, role: 'group', ariaLabel: 'Pictures' }, ...g.pics.map((t, k) => el('figure', {}, el('img', { src: file(`media/shots/${g.id}-${k + 1}.webp`), alt: t, loading: 'lazy', width: g.up ? 470 : 960, height: g.up ? 1018 : 540 }), el('figcaption', { textContent: t })))),
     el('a', { className: 'next', href: '#' + n.id, style: `background:${n.look[0]};color:${n.look[1]}` }, el('span', { textContent: 'Next game' }), el('strong', { textContent: n.name })));
-  P.scrollTop = 0; if (sound) v.play().catch(() => { }); P.querySelector('h1').focus({ preventScroll: true }); }
+  P.scrollTop = 0; if (sound && g.trailer) v.play().catch(() => { }); P.querySelector('h1').focus({ preventScroll: true }); }
 function route(e) { const i = GAMES.findIndex(g => '#' + g.id === location.hash); if (i < 0) { if (open === null) return; open = null; P.hidden = true; P.replaceChildren(); B.classList.remove('paged'); rest().forEach(x => { x.inert = false; }); document.dispatchEvent(new CustomEvent('gamepage')); (back?.isConnected ? back : null)?.focus({ preventScroll: true }); back = null; return; }
   if (open === i) return; if (open === null) back = document.activeElement; open = i; P.hidden = false; B.classList.add('paged'); rest().forEach(x => { x.inert = true; }); draw(i, !!e); document.dispatchEvent(new CustomEvent('gamepage', { detail: i })); }
 addEventListener('hashchange', route); addEventListener('popstate', route);
