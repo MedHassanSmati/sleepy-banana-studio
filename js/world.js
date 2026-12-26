@@ -223,7 +223,7 @@ function stepHome(dt, T) { const g = SET.home, slow = calm ? 0 : 1;
 const up = new V3(0, 1, 0), breathe = (o, T, k = 1) => { const b = Math.sin(T * 1.5), n = o.n; n.Body.scale.set(1 + b * .012, 1 - b * .014, 1 + b * .02); n.Hat.rotation.z = n.Hat.r0.z + Math.sin(T * 1.5 - .6) * .02; n.HatStar.rotation.z = Math.sin(T * 1.5 - 1.2) * .14 * k; n.Arms.position.y = n.Arms.p0.y - b * .02; };
 
 // ------------------------------------------------------------------ inside: three rooms
-const MOODS_ON = false; let carry, mail, padO, tv, coin, cush, bigGift; const mixers = [], shows = [];
+const MOODS_ON = true; let carry, mail, padO, tv, coin, cush, bigGift; const mixers = [], shows = [];
 // 1 = phone game, the television stands up for it
 const GAMES = LIST.map(g => [g.id, g.up]);
 function shell(k, wall, floor, trim, rug) { const g = SET[k], add = (geo_, c, x, y, z, fl) => { const m = new THREE.Mesh(geo_, shellMat(c, fl)); if (fl) MIR.hide.push(m); m.position.set(x, y, z); m.receiveShadow = true; g.add(m); return m; };
