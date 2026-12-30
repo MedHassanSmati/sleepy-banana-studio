@@ -2,6 +2,8 @@
 // trailer: put 'media/dead-lift-trailer.mp4' here and it takes the place of the Coming soon picture.
 // Also swap media/dead-lift.jpg for the first frame of the trailer.
 // discord: put a game's own server here. Without one, the button goes to the studio's server.
+// false: nobody can open a game's page. To open them again: true here, media/shots back from git, and a link to #carry-me and so on in index.html.
+export const PAGES = false;
 export const DISCORD = 'https://discord.gg/zybdasuHT5';
 export default [
   { id: 'carry-me', name: 'Carry Me', up: 0, play: null, store: null, trailer: null, discord: null, status: 'Coming soon, for the web.',

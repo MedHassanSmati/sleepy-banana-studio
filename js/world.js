@@ -1,4 +1,4 @@
-import LIST from './games.js';
+import LIST, { PAGES } from './games.js';
 import { show as showPage, isOpen } from './page.js';
 // Sleepy Banana Studio: peel the banana, walk into its rooms. One canvas, real-time 3D.
 import * as THREE from 'three';
@@ -246,7 +246,7 @@ function buildRooms() {
         fragmentShader: `varying vec2 v;uniform sampler2D a,b;uniform float k,u,n,asp;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.2)))*43758.5);}
 void main(){vec2 c=v-.5,s=vec2(16.,9.)*.5,q=abs(c*2.*s)-(s-.55);if(length(max(q,0.))>.55)discard;vec2 d=c;if(u>.5)d=vec2(c.y,-c.x);d+=.5;vec3 t=mix(texture2D(a,d).rgb,texture2D(b,d).rgb,k);float st=h(floor(v*vec2(96.,54.))+n*7.);t=mix(t,vec3(st*.55),clamp(n>0.?1.:0.,0.,1.));
 t=pow(t,vec3(2.2));t*=1.-.35*dot(c*1.5,c*1.5);t+=vec3(.05,.06,.09)*smoothstep(.25,.0,abs(c.x+c.y*.45-.28));gl_FragColor=vec4(t*1.45,1.);}` });
-      tv.s = plane(4.78, 2.6, 0, 0, mt()); F.add(tv.s); hit(tv, 'games', 2.3, 3.05, () => bigScreen()); }
+      tv.s = plane(4.78, 2.6, 0, 0, mt()); F.add(tv.s); if (PAGES) hit(tv, 'games', 2.3, 3.05, () => bigScreen()); }
     coin = get('coin'); coin.visible = false; g.add(coin); const t = get('trophy', true); t.scale.setScalar(.6); t.position.set(4.35, 0, .2); tv.cup = t; t.rotation.y = .2; g.add(t); hit(t, 'games', .9, 1, () => { snd('coinin'); burst(t.localToWorld(new V3(0, 2, 0)), 20); });
     for (let i = 0; i < GAMES.length; i++) { const s = new THREE.Group(); s.position.set(-2.45, .12, .75); s.k = [.78, .98, .82, .98, .92, .92, .88][i]; s.s = i ? 0 : 1; s.sV = 0; g.add(s); shows.push(s); }
     carry = new THREE.Group(); shows[0].add(carry); const C = lib.Carrier, Rr = lib.Rider; { const b = new THREE.Box3().setFromObject(C); C.scale.multiplyScalar(1.6); Rr.scale.multiplyScalar(1.95); carry.add(C); b.setFromObject(C); carry.seat = (b.max.y - b.min.y) * .84 - .46; }
@@ -408,5 +408,5 @@ window.__sb = { POST, G, V, go, peel, draw, R, S, cam, win, peels, nanas, pickGa
 const bar = n => window.__load?.(n), warm = async g => { R.setRenderTarget(POST.main); const p = R.compileAsync(g, cam, S); R.setRenderTarget(null); await p.catch(() => { }); };
 (async () => { words(); size(); bar(35); try { await load('house.glb'); bar(70); stars = new Pool(geo('star'), MAT.vinyl, 90); zeds = new Pool(geo('zed'), MAT.vinyl, 22); buildHome(); lights(); peels.forEach(p => p.step(0, 0)); size(); bar(85); await warm(S); if (B.classList.contains('flat')) return; bar(100); B.classList.add('ready'); requestAnimationFrame(loop); loadSound();
   await Promise.all([load('rooms.glb'), load('carry.glb'), load('games.glb')]); buildRooms(); hideBananas(); for (const k of ROOMS) await warm(SET[k]); ready = true; window.__sb.ready = true; B.classList.remove('hold'); document.fonts?.ready.then(measure); if (V.next) { const n = V.next; V.next = null; go(n, false); } else fromUrlStart(); } catch (e) { console.error(e); simple(); } })();
-const fromUrlStart = () => { if (ROOMS.includes(location.hash.slice(1)) || isOpen()) fromUrl(); };
+const fromUrlStart = () => { if (ROOMS.includes(location.hash.slice(1)) || LIST.some(g => '#' + g.id === location.hash)) fromUrl(); };
 addEventListener('resize', size);
