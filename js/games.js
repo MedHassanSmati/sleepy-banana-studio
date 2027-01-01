@@ -14,7 +14,7 @@ export default [
     text: 'You are the plague doctor. Knock on every door, light a candle, look closely, and decide who is sick.',
     how: ['Hold a candle to the eyes. Put the glass on the skin. Listen.', 'Two signs mean plague. One sign means think again.', 'A wrong word from you costs somebody their life.'],
     look: ['#17181d', '#efe0bf', '#d8492f'], pics: ['London, at night', 'Choose a door', 'Everyone says they feel fine', 'The candle does not lie'] },
-  { id: 'dead-lift', name: 'Dead Lift', up: 0, play: null, store: null, trailer: null, discord: null, status: 'Coming soon, for phones and the web.',
+  { id: 'dead-lift', name: "Elevator: Don't Let Them In", up: 0, play: null, store: null, trailer: null, discord: null, status: 'Coming soon, for phones and the web.',
     text: 'You run the lift in a haunted hotel. Let the guests in. Shut the doors before the other ones arrive.',
     how: ['Wait for the guests as long as you dare.', 'Some of them only look like guests.', 'The doors can jam. The lights can go. Keep pressing.'],
     look: ['#0b2422', '#e2f2e8', '#e8452e'], pics: ['Hotel Bellmere', 'Doors closed, just in time', 'The light goes out', 'Do not open'] },
