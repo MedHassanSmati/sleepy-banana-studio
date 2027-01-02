@@ -2,8 +2,8 @@
 // trailer: put 'media/dead-lift-trailer.mp4' here and it takes the place of the Coming soon picture.
 // Also swap media/dead-lift.jpg for the first frame of the trailer.
 // discord: put a game's own server here. Without one, the button goes to the studio's server.
-// false: nobody can open a game's page. To open them again: true here, media/shots back from git, and a link to #carry-me and so on in index.html.
-export const PAGES = false;
+// tv: the same film, small and silent, for the toy television. Without it the television plays the trailer.
+// page: true = people can open the game's page. It needs one picture per line of pics in media/shots, and a link to #the-id in index.html.
 export const DISCORD = 'https://discord.gg/zybdasuHT5';
 export default [
   { id: 'carry-me', name: 'Carry Me', up: 0, play: null, store: null, trailer: null, discord: null, status: 'Coming soon, for the web.',
@@ -18,10 +18,10 @@ export default [
     text: 'You run the lift in a haunted hotel. Let the guests in. Shut the doors before the other ones arrive.',
     how: ['Wait for the guests as long as you dare.', 'Some of them only look like guests.', 'The doors can jam. The lights can go. Keep pressing.'],
     look: ['#0b2422', '#e2f2e8', '#e8452e'], pics: ['Hotel Bellmere', 'Doors closed, just in time', 'The light goes out', 'Do not open'] },
-  { id: 'deadweight', name: 'Deadweight Delivery', short: 'Deadweight', up: 0, play: null, store: null, trailer: null, discord: null, status: 'Coming soon, for phones.',
+  { id: 'deadweight', name: 'Deadweight Delivery', short: 'Deadweight', up: 0, page: true, play: 'https://playgama.ai/play/evc4legldohjao', store: null, trailer: 'media/deadweight-trailer.mp4', tv: 'media/deadweight-tv.mp4', discord: null, status: 'Out now. Free in your browser, on phones and computers.',
     text: 'Pack the truck, tie it down, then drive like the eggs are paid for. They are.',
     how: ['Fit the cargo on the bed and find the balance.', 'Tie the ropes. Then add one more rope.', 'Hills, bridges, holes and one very large loop. Whatever arrives gets paid.'],
-    look: ['#a5dcf7', '#3a1f0f', '#e23a2a'], pics: ['The old pickup', 'Pack it well', 'Careful with the eggs', 'Yes, with the cargo on'] },
+    look: ['#a5dcf7', '#3a1f0f', '#e23a2a'], pics: ['Pack it well', 'Careful with the eggs', 'Somebody ordered this at the beach', 'And this in the snow', 'We also deliver to the moon', 'Fifteen vehicles. This one is the quiet one'] },
   { id: 'moon-loop', name: 'Moon Loop', up: 0, play: null, store: null, trailer: null, discord: null, status: 'Coming soon, for the web.',
     text: 'The moon is filthy. Sweep a loop around it and everything inside is yours, until somebody cuts your line.',
     how: ['Leave home, draw a loop, get back. Now it is clean, and it is yours.', 'Cross a rival\'s line and he loses everything he drew.', 'Pick a cleaner. There is a grandma, a duck, and of course a banana.'],

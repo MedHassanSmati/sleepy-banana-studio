@@ -1,4 +1,4 @@
-import LIST, { PAGES } from './games.js';
+import LIST from './games.js';
 import { show as showPage, isOpen } from './page.js';
 // Sleepy Banana Studio: peel the banana, walk into its rooms. One canvas, real-time 3D.
 import * as THREE from 'three';
@@ -163,7 +163,7 @@ const zzz = (v, s = .3) => zeds.put({ x: v.x, y: v.y, z: v.z, vx: rnd(-.3, -.1),
 
 
 // ------------------------------------------------------------------ what is going on
-const G = { p: 0, pV: 0, want: 0, drag: null, tick: 0, snz: 2, heat: -1, show: 0, talk: 0 };
+const G = { p: 0, pV: 0, want: 0, drag: null, tick: 0, snz: 2, heat: -1, show: Math.max(0, LIST.findIndex(g => g.play)), talk: 0 };
 const V = { at: 'home', next: null, busy: false, zoom: 0, zoomTo: 0, win: null };
 const ROOMS = ['games', 'studio', 'contact'], WALL = { games: '#7f5cf2', studio: '#ff8a76', contact: '#5fa0ff' };
 const SET = { home: new THREE.Group(), games: new THREE.Group(), studio: new THREE.Group(), contact: new THREE.Group() }; for (const k in SET) { S.add(SET[k]); SET[k].visible = k === 'home'; }
@@ -234,7 +234,7 @@ const up = new V3(0, 1, 0), breathe = (o, T, k = 1) => { const b = Math.sin(T * 
 // ------------------------------------------------------------------ inside: three rooms
 const MOODS_ON = true; let carry, mail, padO, tv, coin, cush, bigGift; const mixers = [], shows = [];
 // 1 = phone game, the television stands up for it
-const GAMES = LIST.map(g => [g.id, g.trailer ? g.up : 0, g.trailer]);
+const GAMES = LIST.map(g => [g.id, g.trailer ? g.up : 0, g.tv || g.trailer]);
 function shell(k, wall, floor, trim, rug) { const g = SET[k], add = (geo_, c, x, y, z, fl) => { const m = new THREE.Mesh(geo_, shellMat(c, fl)); if (fl) MIR.hide.push(m); m.position.set(x, y, z); m.receiveShadow = true; g.add(m); return m; };
   g.sh = [add(new THREE.PlaneGeometry(90, 60), wall, 0, 20, -4.3), add(new THREE.PlaneGeometry(90, 40), floor, 0, 0, 10, true)]; g.sh[1].rotation.x = -Math.PI / 2; g.sh[2] = add(new THREE.BoxGeometry(90, .56, .3), trim, 0, .28, -4.2); const r = get(rug); g.add(r); const w = get('window', true); w.position.set(3.7, 5.0, -4.1); w.scale.setScalar(.78); g.add(w); return g; }
 function buildRooms() {
@@ -246,9 +246,9 @@ function buildRooms() {
         fragmentShader: `varying vec2 v;uniform sampler2D a,b;uniform float k,u,n,asp;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.2)))*43758.5);}
 void main(){vec2 c=v-.5,s=vec2(16.,9.)*.5,q=abs(c*2.*s)-(s-.55);if(length(max(q,0.))>.55)discard;vec2 d=c;if(u>.5)d=vec2(c.y,-c.x);d+=.5;vec3 t=mix(texture2D(a,d).rgb,texture2D(b,d).rgb,k);float st=h(floor(v*vec2(96.,54.))+n*7.);t=mix(t,vec3(st*.55),clamp(n>0.?1.:0.,0.,1.));
 t=pow(t,vec3(2.2));t*=1.-.35*dot(c*1.5,c*1.5);t+=vec3(.05,.06,.09)*smoothstep(.25,.0,abs(c.x+c.y*.45-.28));gl_FragColor=vec4(t*1.45,1.);}` });
-      tv.s = plane(4.78, 2.6, 0, 0, mt()); F.add(tv.s); if (PAGES) hit(tv, 'games', 2.3, 3.05, () => bigScreen()); }
+      tv.s = plane(4.78, 2.6, 0, 0, mt()); F.add(tv.s); hit(tv, 'games', 2.3, 3.05, () => bigScreen()); }
     coin = get('coin'); coin.visible = false; g.add(coin); const t = get('trophy', true); t.scale.setScalar(.6); t.position.set(4.35, 0, .2); tv.cup = t; t.rotation.y = .2; g.add(t); hit(t, 'games', .9, 1, () => { snd('coinin'); burst(t.localToWorld(new V3(0, 2, 0)), 20); });
-    for (let i = 0; i < GAMES.length; i++) { const s = new THREE.Group(); s.position.set(-2.45, .12, .75); s.k = [.78, .98, .82, .98, .92, .92, .88][i]; s.s = i ? 0 : 1; s.sV = 0; g.add(s); shows.push(s); }
+    for (let i = 0; i < GAMES.length; i++) { const s = new THREE.Group(); s.position.set(-2.45, .12, .75); s.k = [.78, .98, .82, .98, .92, .92, .88][i]; s.s = i === G.show ? 1 : 0; s.sV = 0; g.add(s); shows.push(s); }
     carry = new THREE.Group(); shows[0].add(carry); const C = lib.Carrier, Rr = lib.Rider; { const b = new THREE.Box3().setFromObject(C); C.scale.multiplyScalar(1.6); Rr.scale.multiplyScalar(1.95); carry.add(C); b.setFromObject(C); carry.seat = (b.max.y - b.min.y) * .84 - .46; }
     const bone = (o, n) => { let r; o.traverse(c => { if (!r && c.isBone && c.name.replace(/_\d+$/, '') === n) r = c; }); return r; }, mc = new THREE.AnimationMixer(C), w = mc.clipAction(clips.Carrier_Walk); w.timeScale = 1.35; w.play(); mixers.push(mc);
     carry.Rr = Rr; carry.b = {}; for (const n of ['LegUpperL', 'LegUpperR', 'LegLowerL', 'LegLowerR', 'ArmUpperL', 'ArmUpperR', 'ArmLowerL', 'ArmLowerR', 'Head', 'Body']) { const q = bone(Rr, n); carry.b[n] = q; q.q0 = q.quaternion.clone(); }
@@ -316,7 +316,7 @@ const texL = new THREE.TextureLoader(), pics = {}, media = n => new URL('../medi
 const flat = t => { t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
 function pickVideo() { if (!tv) return; const [n, up, clip] = GAMES[G.show], U = tv.s.material.uniforms, me = G.show; pics[n] ||= flat(texL.load(media(n + '.jpg'))); tv.up = up; tv.fuzz = .32; tv.next = pics[n]; tv.nextUp = up; filmOf = -1; if (calm || !clip) { film.pause(); film.removeAttribute('src'); return; } film.src = new URL('../' + clip, import.meta.url).href; film.play().then(() => { if (me === G.show) filmOf = me; }).catch(() => { }); }
 function playFilm(on) { if (calm || !tv) return; if (on) { if (film.src && film.paused) film.play().catch(() => { }); } else film.pause(); }
-const bigScreen = () => showPage(GAMES[G.show][0]);
+const bigScreen = () => { if (LIST[G.show].page) showPage(GAMES[G.show][0]); };
 function stepTV(dt, T) { const U = tv.s.material.uniforms; spring(tv, 'a', tv.up ? 1 : 0, 60, 9, dt); tv.n.Frame.rotation.z = -tv.a * Math.PI / 2; const h = 3.05; tv.n.Frame.position.y = h - .05 - tv.a * .33; if (tv.fuzz > 0) { tv.fuzz -= dt; U.n.value = 1 + (T * 30 | 0) % 60; if (tv.fuzz < .2 && tv.next) { U.a.value = U.b.value = tv.next; U.u.value = tv.nextUp; } } else U.n.value = 0;
   if (filmOf === G.show && film.readyState >= 2) { filmT ||= flat(new THREE.VideoTexture(film)); if (U.b.value !== filmT) { U.b.value = filmT; } U.k.value = 1; } else if (U.b.value === filmT && tv.fuzz <= 0) { U.b.value = U.a.value; } }
 function pickGame(i, tap) { if (i === G.show && !tap) return; G.show = i; const quiet = isOpen(); document.querySelectorAll('[data-game]').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); document.querySelectorAll('[data-about]').forEach((b, k) => { b.hidden = k !== i; }); G.coin = 0; if (!quiet) snd('coinin'); pickVideo(); const b = document.querySelectorAll('[data-game]')[i], h = b.parentElement; if (h.scrollWidth > h.clientWidth) h.scrollTo({ left: b.offsetLeft - h.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); measure(); }
